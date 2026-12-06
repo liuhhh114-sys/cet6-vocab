@@ -461,7 +461,8 @@
       const meta = STATUS_META[status];
       const isExpanded = state.expandedId === item.id;
       const isRevealed = isExpanded || !state.prefs.globalMask || state.peekedIds.has(item.id);
-      const highlightedSentence = highlightWordInSentence(item.sentence, item.word, status);
+      const matchTarget = item.match || item.word;
+      const highlightedSentence = highlightWordInSentence(item.sentence, matchTarget, status);
       const stubborn = isStubborn(item.id);
       const lapses = getLapses(item.id);
       const nextReview = formatNextReview(item.id);
@@ -632,8 +633,9 @@
     el.fcFrontStandard.hidden = showClozeFront;
     el.fcFrontCloze.hidden = !showClozeFront;
 
+    const matchTarget = item.match || item.word;
     if (showClozeFront) {
-      el.fcClozeSentence.innerHTML = clozeWordInSentence(item.sentence, item.word);
+      el.fcClozeSentence.innerHTML = clozeWordInSentence(item.sentence, matchTarget);
       el.fcClozeClue.innerHTML = `<span class="pos-tag">${escapeHTML(item.pos || '')}</span>${escapeHTML(item.meaning || '')}`;
     } else {
       el.fcWord.textContent = item.word;
@@ -642,7 +644,7 @@
       el.fcHintBtn.hidden = state.cardHintShown;
       el.fcSentencePreview.hidden = !state.cardHintShown;
       if (hasSentence && state.cardHintShown) {
-        el.fcSentencePreview.innerHTML = highlightWordInSentence(item.sentence, item.word, status);
+        el.fcSentencePreview.innerHTML = highlightWordInSentence(item.sentence, matchTarget, status);
       }
     }
 
@@ -666,7 +668,7 @@
       el.fcCollocation.hidden = !item.collocation;
 
       if (hasSentence) {
-        el.fcSentenceEn.innerHTML = highlightWordInSentence(item.sentence, item.word, status);
+        el.fcSentenceEn.innerHTML = highlightWordInSentence(item.sentence, matchTarget, status);
         el.fcSentenceCn.textContent = item.sentenceCn || '';
         el.fcSentenceCn.hidden = !item.sentenceCn;
         el.fcSentenceSource.textContent = `${item.batch || '未分类'} · ${formatNextReview(item.id)}`;
