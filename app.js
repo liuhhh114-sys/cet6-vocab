@@ -123,6 +123,20 @@
     navListBtn: document.getElementById('navListBtn'),
     navCardBtn: document.getElementById('navCardBtn'),
     navEssayBtn: document.getElementById('navEssayBtn'),
+    sideNavListBtn: document.getElementById('sideNavListBtn'),
+    sideNavCardBtn: document.getElementById('sideNavCardBtn'),
+    sideNavEssayBtn: document.getElementById('sideNavEssayBtn'),
+    sidebarSubMeta: document.getElementById('sidebarSubMeta'),
+    sideTotalBadge: document.getElementById('sideTotalBadge'),
+    sideDueBadge: document.getElementById('sideDueBadge'),
+    sideEssayBadge: document.getElementById('sideEssayBadge'),
+    sideSrsText: document.getElementById('sideSrsText'),
+    sideBarUnfamiliar: document.getElementById('sideBarUnfamiliar'),
+    sideBarFuzzy: document.getElementById('sideBarFuzzy'),
+    sideBarMastered: document.getElementById('sideBarMastered'),
+    sideStartDueBtn: document.getElementById('sideStartDueBtn'),
+    sidebarBatchList: document.getElementById('sidebarBatchList'),
+    inspectorInner: document.getElementById('inspectorInner'),
     cardCounter: document.getElementById('cardCounter'),
     onlyDueBtn: document.getElementById('onlyDueBtn'),
     clozeModeBtn: document.getElementById('clozeModeBtn'),
@@ -430,13 +444,43 @@
     return copy;
   }
 
+  const splitMedia = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : { matches: false };
+  function isSplitView() { return Boolean(splitMedia.matches); }
+
   function populateBatches() {
-    const seen = [];
-    state.words.forEach((w) => { if (w.batch && !seen.includes(w.batch)) seen.push(w.batch); });
+    const counts = new Map();
+    state.words.forEach((w) => {
+      if (w.batch) counts.set(w.batch, (counts.get(w.batch) || 0) + 1);
+    });
+    const seen = Array.from(counts.keys());
     el.batchSelect.innerHTML = '<option value="all">全部批次</option>' +
       seen.map((b) => `<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join('');
     if (seen.includes(state.filterBatch)) el.batchSelect.value = state.filterBatch;
     else { state.filterBatch = 'all'; el.batchSelect.value = 'all'; }
+
+    if (el.sidebarSubMeta) {
+      el.sidebarSubMeta.textContent = `${state.words.length} 词 · ${seen.length} 批次`;
+    }
+    renderSidebarBatches(seen, counts);
+  }
+
+  function renderSidebarBatches(seen, counts) {
+    if (!el.sidebarBatchList) return;
+    const batchList = seen || Array.from(new Set(state.words.map((w) => w.batch).filter(Boolean)));
+    const countMap = counts || state.words.reduce((acc, w) => {
+      if (w.batch) acc.set(w.batch, (acc.get(w.batch) || 0) + 1);
+      return acc;
+    }, new Map());
+
+    const rows = [
+      { key: 'all', label: '全部批次', num: state.words.length },
+      ...batchList.map((b) => ({ key: b, label: b, num: countMap.get(b) || 0 }))
+    ];
+
+    el.sidebarBatchList.innerHTML = rows.map((r) => {
+      const active = state.filterBatch === r.key;
+      return `<button type="button" class="side-batch-btn${active ? ' is-active' : ''}" data-side-batch="${escapeHTML(r.key)}" role="option" aria-selected="${active}"><span>${escapeHTML(r.label)}</span><span class="side-batch-num">${r.num}</span></button>`;
+    }).join('');
   }
 
   function updateSummary(animatePop) {
@@ -479,7 +523,17 @@
     el.barMastered.style.width = total ? `${(mastered / total) * 100}%` : '0%';
     el.densityTrack.setAttribute('aria-label', `掌握度分布：生疏 ${unfam} 词，模糊 ${fuzzy} 词，已掌握 ${mastered} 词`);
 
+    /* Sync iPad Sidebar Stats */
+    if (el.sideTotalBadge) el.sideTotalBadge.textContent = total;
+    if (el.sideDueBadge) el.sideDueBadge.textContent = dueCount;
+    if (el.sideSrsText) el.sideSrsText.textContent = dueCount > 0 ? `待复习 ${dueCount}` : '已清空';
+    if (el.sideBarUnfamiliar) el.sideBarUnfamiliar.style.width = total ? `${(unfam / total) * 100}%` : '0%';
+    if (el.sideBarFuzzy) el.sideBarFuzzy.style.width = total ? `${(fuzzy / total) * 100}%` : '0%';
+    if (el.sideBarMastered) el.sideBarMastered.style.width = total ? `${(mastered / total) * 100}%` : '0%';
+    if (el.sideStartDueBtn) el.sideStartDueBtn.textContent = dueCount > 0 ? `开始今日复习 (${dueCount})` : '自由闪卡练习';
+
     el.activeBatchTag.textContent = state.filterBatch === 'all' ? '全部批次' : state.filterBatch;
+    renderSidebarBatches();
 
     el.srsStrip.classList.toggle('is-clear', dueCount === 0);
     if (dueCount > 0) {
@@ -557,12 +611,17 @@
       el.wordList.innerHTML = '';
       el.wordList.classList.remove('has-focus');
       el.emptyState.hidden = false;
+      renderInspector(items);
       return;
     }
 
     el.emptyState.hidden = true;
     const expandedStillVisible = items.some((w) => w.id === state.expandedId);
-    if (!expandedStillVisible) state.expandedId = null;
+    if (!expandedStillVisible) {
+      state.expandedId = isSplitView() ? items[0].id : null;
+    } else if (isSplitView() && !state.expandedId) {
+      state.expandedId = items[0].id;
+    }
     el.wordList.classList.toggle('has-focus', Boolean(state.expandedId));
 
     el.wordList.innerHTML = items.map((item) => {
@@ -602,12 +661,108 @@
         </article>
       `;
     }).join('');
+
+    renderInspector(items);
+  }
+
+  /* iPad Landscape / Desktop Sticky Reading Inspector */
+  function renderInspector(cachedItems) {
+    if (!el.inspectorInner) return;
+    const items = cachedItems || getFilteredWords();
+    if (items.length === 0) {
+      el.inspectorInner.innerHTML = `<p class="empty-desc">暂无可展示的词条，请调整左侧筛选条件。</p>`;
+      return;
+    }
+
+    const activeId = state.expandedId && items.some((w) => w.id === state.expandedId) ? state.expandedId : items[0].id;
+    const idx = items.findIndex((w) => w.id === activeId);
+    const item = items[idx >= 0 ? idx : 0];
+    if (!item) return;
+
+    const status = getStatus(item.id);
+    const meta = STATUS_META[status];
+    const matchTarget = item.match || item.word;
+    const highlightedSentence = highlightWordInSentence(item.sentence, matchTarget, status);
+    const nextReview = formatNextReview(item.id);
+    const stubborn = isStubborn(item.id);
+    const hasNotes = Boolean(item.memory || item.synonyms);
+
+    el.inspectorInner.dataset.id = item.id;
+    el.inspectorInner.innerHTML = `
+      <div class="insp-head">
+        <div>
+          <h2 class="insp-word">${escapeHTML(item.word)}</h2>
+          <div class="insp-ipa-row">
+            <span class="word-ipa">${escapeHTML(item.phonetic || '')}</span>
+            <button type="button" class="speak-btn" data-insp-action="speak" aria-label="朗读 ${escapeHTML(item.word)}">${SPEAK_ICON_HTML}</button>
+            ${stubborn ? `<span class="stubborn-pill">顽固 ×${getLapses(item.id)}</span>` : ''}
+          </div>
+        </div>
+        <span class="status-badge status-badge--${status}">${meta.icon}${meta.label}</span>
+      </div>
+
+      <p class="insp-meaning"><span class="pos-tag">${escapeHTML(item.pos || '')}</span>${escapeHTML(item.meaning)}</p>
+
+      ${hasNotes ? `
+        <div class="memory-notes">
+          ${item.memory ? `<p class="memory-line"><span class="note-k">速记</span>${escapeHTML(item.memory)}</p>` : ''}
+          ${item.synonyms ? `<p class="synonym-line"><span class="note-k">同义替换</span>${escapeHTML(item.synonyms)}</p>` : ''}
+        </div>
+      ` : ''}
+
+      ${item.collocation ? `<p class="collocation-line">常见搭配：${escapeHTML(item.collocation)}</p>` : ''}
+
+      ${item.sentence ? `
+        <div class="sentence-box">
+          <p class="sentence-en">${highlightedSentence}</p>
+          ${item.sentenceCn ? `<p class="sentence-cn">${escapeHTML(item.sentenceCn)}</p>` : ''}
+        </div>
+      ` : ''}
+
+      <div class="detail-meta-row">
+        <span class="source-tag">${escapeHTML(item.batch || '未分类')} · ${escapeHTML(nextReview)}</span>
+        ${item.sentence ? `
+          <button type="button" class="sentence-speak-btn" data-insp-action="speak-sentence">
+            <svg class="ico-sm" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3.5 8h3l4-3.5v11L6.5 12h-3V8Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+              <path d="M13.5 7.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+            </svg>
+            <span>朗读原句</span>
+          </button>
+        ` : ''}
+      </div>
+
+      <div class="grade-bar" role="group" aria-label="标记掌握程度">
+        <button type="button" class="grade-btn grade-btn--unfamiliar${status === 'unfamiliar' ? ' is-selected' : ''}" data-insp-action="grade" data-grade="unfamiliar">${STATUS_META.unfamiliar.icon}生疏</button>
+        <button type="button" class="grade-btn grade-btn--fuzzy${status === 'fuzzy' ? ' is-selected' : ''}" data-insp-action="grade" data-grade="fuzzy">${STATUS_META.fuzzy.icon}模糊</button>
+        <button type="button" class="grade-btn grade-btn--mastered${status === 'mastered' ? ' is-selected' : ''}" data-insp-action="grade" data-grade="mastered">${STATUS_META.mastered.icon}已掌握</button>
+      </div>
+
+      <div class="insp-footer-nav">
+        <button type="button" class="ghost-btn" data-insp-action="prev" ${idx <= 0 ? 'disabled' : ''}>上一个</button>
+        <span class="insp-pos-meta">${idx + 1} / ${items.length}</span>
+        <button type="button" class="ghost-btn" data-insp-action="next" ${idx >= items.length - 1 ? 'disabled' : ''}>下一个</button>
+      </div>
+    `;
+  }
+
+  function stepInspector(delta) {
+    const items = getFilteredWords();
+    if (items.length === 0) return;
+    const curIdx = items.findIndex((w) => w.id === state.expandedId);
+    const nextIdx = Math.max(0, Math.min(items.length - 1, (curIdx < 0 ? 0 : curIdx) + delta));
+    const nextItem = items[nextIdx];
+    if (!nextItem) return;
+    toggleRowInPlace(nextItem.id, true);
+    const row = el.wordList.querySelector(`.word-row[data-id="${CSS.escape(nextItem.id)}"]`);
+    if (row) row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   /* Smooth in-place accordion expand/collapse without full-list teardown */
   function toggleRowInPlace(id, forceExpand) {
     const prevId = state.expandedId;
-    const nextId = forceExpand ? id : (prevId === id ? null : id);
+    const mustSelect = forceExpand || isSplitView();
+    const nextId = mustSelect ? id : (prevId === id ? null : id);
     state.expandedId = nextId;
 
     if (prevId && prevId !== nextId) {
@@ -634,7 +789,7 @@
           }
         }
         const inner = row.querySelector('.row-detail-inner');
-        if (inner) inner.innerHTML = buildRowDetailHTML(item);
+        if (inner && !isSplitView()) inner.innerHTML = buildRowDetailHTML(item);
         const trig = row.querySelector('.word-main-trigger');
         if (trig) trig.setAttribute('aria-expanded', 'true');
         requestAnimationFrame(() => row.classList.add('is-expanded'));
@@ -647,6 +802,8 @@
         if (trig) trig.setAttribute('aria-expanded', 'false');
       }
     }
+
+    if (isSplitView()) renderInspector();
   }
 
   function patchRowStatusInPlace(id) {
@@ -676,8 +833,11 @@
     }
 
     const inner = row.querySelector('.row-detail-inner');
-    if (inner && row.classList.contains('is-expanded')) {
+    if (inner && row.classList.contains('is-expanded') && !isSplitView()) {
       inner.innerHTML = buildRowDetailHTML(item);
+    }
+    if (isSplitView() && state.expandedId === id) {
+      renderInspector();
     }
   }
 
@@ -1052,6 +1212,7 @@
     const passes = state.essayChecks.passes || {};
     const done = allIds.filter((id) => (passes[id] || 0) >= 3).length;
     el.essayProgressPill.textContent = `背熟 ${done}/${allIds.length} 块`;
+    if (el.sideEssayBadge) el.sideEssayBadge.textContent = `${done}/${allIds.length}`;
   }
 
   function renderPassDots(blockId) {
@@ -1175,13 +1336,17 @@
     if (state.essayTab === 'skeleton') {
       el.essayContent.innerHTML = `
         <div class="rule-callout"><strong>唯一语法铁律：</strong>${escapeHTML(d.grammarRule.replace(/^唯一语法铁律：/, ''))}</div>
-        ${d.openings.map((o) => renderTemplateCard(o, 'skeleton')).join('')}
-        ${d.universal.map((u) => renderTemplateCard(u, 'skeleton')).join('')}
+        <div class="essay-grid-2">
+          ${d.openings.map((o) => renderTemplateCard(o, 'skeleton')).join('')}
+          ${d.universal.map((u) => renderTemplateCard(u, 'skeleton')).join('')}
+        </div>
       `;
     } else if (state.essayTab === 'blocks') {
       el.essayContent.innerHTML = `
         <div class="rule-callout"><strong>第二段核心策略：</strong>背死这 3 组实景插块（共 6 句），考场 5 秒按题材选 1 块直接默写，自带具体动词与真实校园/职场场景。</div>
-        ${d.blocks.map((b) => renderTemplateCard(b, 'block')).join('')}
+        <div class="essay-grid-2">
+          ${d.blocks.map((b) => renderTemplateCard(b, 'block')).join('')}
+        </div>
       `;
     } else if (state.essayTab === 'assembler') {
       const asm = buildAssembledEssay();
@@ -1189,78 +1354,84 @@
       const extraLabel = asm.open.usesProblem ? '负面问题（如 over-reliance on smartphones）' : '争议事物（如 AI tools）';
 
       el.essayContent.innerHTML = `
-        <article class="essay-card">
-          <div class="assembler-grid">
-            <div>
-              <span class="field-label">第一步 · 选择第一段题型</span>
-              <div class="pill-picker">
-                <button type="button" class="pick-btn${state.assembler.openingId === 'open-1' ? ' is-active' : ''}" data-asm-open="open-1">① 观点类</button>
-                <button type="button" class="pick-btn${state.assembler.openingId === 'open-2' ? ' is-active' : ''}" data-asm-open="open-2">② 利弊类</button>
-                <button type="button" class="pick-btn${state.assembler.openingId === 'open-3' ? ' is-active' : ''}" data-asm-open="open-3">③ 负面类</button>
-              </div>
-            </div>
-
-            <div>
-              <span class="field-label">第二步 · 5 秒选第二段插块</span>
-              <div class="pill-picker">
-                <button type="button" class="pick-btn${state.assembler.blockCode === 'A' ? ' is-active' : ''}" data-asm-block="A">插块 A · 科技学习</button>
-                <button type="button" class="pick-btn${state.assembler.blockCode === 'B' ? ' is-active' : ''}" data-asm-block="B">插块 B · 心态沟通</button>
-                <button type="button" class="pick-btn${state.assembler.blockCode === 'C' ? ' is-active' : ''}" data-asm-block="C">插块 C · 文化社会</button>
-              </div>
-            </div>
-
-            ${needsExtra ? `
-              <div>
-                <label class="field-label" for="asmExtraInput">${extraLabel}</label>
-                <input id="asmExtraInput" class="ios-input" type="text" value="${escapeHTML(state.assembler.extra)}" placeholder="输入英文词组">
-              </div>
-            ` : ''}
-
-            <div>
-              <label class="field-label" for="asmThemeInput">唯一填入的红字 [主题]（单数名词或 -ing）</label>
-              <input id="asmThemeInput" class="ios-input" type="text" value="${escapeHTML(state.assembler.theme)}" placeholder="例如 digital literacy / setting realistic goals">
-            </div>
-
-            <div>
-              <label class="field-label" for="asmLeadInput">题干给定首句（选填；留空则自动使用模板备用句）</label>
-              <input id="asmLeadInput" class="ios-input" type="text" value="${escapeHTML(state.assembler.customLead)}" placeholder="若有引号首句可粘贴于此…">
-            </div>
-          </div>
-        </article>
-
-        <article class="essay-card" id="assembledOutputCard">
-          <div class="assembler-actions">
-            <h3 class="essay-card-title">实时组装成文</h3>
-            <span class="word-count-chip">精准 ${asm.wordCount} 词</span>
-          </div>
-          <div class="assembled-paper">
-            <p>${asm.p1HTML}</p>
-            <p>${asm.p2HTML}</p>
-            <p>${asm.p3HTML}</p>
-          </div>
-          <div class="assembler-actions">
-            <button type="button" class="ghost-btn" data-essay-action="speak-essay" data-speak="${escapeHTML(asm.fullPlain)}">整篇朗读</button>
-            <button type="button" class="action-btn" data-essay-action="copy-essay" data-copy="${escapeHTML(asm.fullPlain)}">复制整篇成文</button>
-          </div>
-        </article>
-
-        <article class="essay-card">
-          <h3 class="essay-card-title">10 大六级真题 / 高频题速查表（轻触一键套用）</h3>
-          <div class="lookup-list">
-            ${d.quickLookup.map((q) => `
-              <button type="button" class="lookup-row" data-lookup-id="${q.id}">
-                <div class="lookup-top">
-                  <span>${escapeHTML(q.exam)}</span>
-                  <span class="essay-badge essay-badge--block">插块 ${q.blockCode}</span>
+        <div class="essay-assembler-split">
+          <div class="essay-assembler-left">
+            <article class="essay-card">
+              <div class="assembler-grid">
+                <div>
+                  <span class="field-label">第一步 · 选择第一段题型</span>
+                  <div class="pill-picker">
+                    <button type="button" class="pick-btn${state.assembler.openingId === 'open-1' ? ' is-active' : ''}" data-asm-open="open-1">① 观点类</button>
+                    <button type="button" class="pick-btn${state.assembler.openingId === 'open-2' ? ' is-active' : ''}" data-asm-open="open-2">② 利弊类</button>
+                    <button type="button" class="pick-btn${state.assembler.openingId === 'open-3' ? ' is-active' : ''}" data-asm-open="open-3">③ 负面类</button>
+                  </div>
                 </div>
-                <div class="lookup-meta">
-                  <span>${escapeHTML(q.openingLabel)}</span>
-                  <span class="essay-slot">${escapeHTML(q.extra ? `${q.extra} → ${q.theme}` : q.theme)}</span>
+
+                <div>
+                  <span class="field-label">第二步 · 5 秒选第二段插块</span>
+                  <div class="pill-picker">
+                    <button type="button" class="pick-btn${state.assembler.blockCode === 'A' ? ' is-active' : ''}" data-asm-block="A">插块 A · 科技学习</button>
+                    <button type="button" class="pick-btn${state.assembler.blockCode === 'B' ? ' is-active' : ''}" data-asm-block="B">插块 B · 心态沟通</button>
+                    <button type="button" class="pick-btn${state.assembler.blockCode === 'C' ? ' is-active' : ''}" data-asm-block="C">插块 C · 文化社会</button>
+                  </div>
                 </div>
-              </button>
-            `).join('')}
+
+                ${needsExtra ? `
+                  <div>
+                    <label class="field-label" for="asmExtraInput">${extraLabel}</label>
+                    <input id="asmExtraInput" class="ios-input" type="text" value="${escapeHTML(state.assembler.extra)}" placeholder="输入英文词组">
+                  </div>
+                ` : ''}
+
+                <div>
+                  <label class="field-label" for="asmThemeInput">唯一填入的红字 [主题]（单数名词或 -ing）</label>
+                  <input id="asmThemeInput" class="ios-input" type="text" value="${escapeHTML(state.assembler.theme)}" placeholder="例如 digital literacy / setting realistic goals">
+                </div>
+
+                <div>
+                  <label class="field-label" for="asmLeadInput">题干给定首句（选填；留空则自动使用模板备用句）</label>
+                  <input id="asmLeadInput" class="ios-input" type="text" value="${escapeHTML(state.assembler.customLead)}" placeholder="若有引号首句可粘贴于此…">
+                </div>
+              </div>
+            </article>
+
+            <article class="essay-card">
+              <h3 class="essay-card-title">10 大六级真题 / 高频题速查表（轻触一键套用）</h3>
+              <div class="lookup-list">
+                ${d.quickLookup.map((q) => `
+                  <button type="button" class="lookup-row" data-lookup-id="${q.id}">
+                    <div class="lookup-top">
+                      <span>${escapeHTML(q.exam)}</span>
+                      <span class="essay-badge essay-badge--block">插块 ${q.blockCode}</span>
+                    </div>
+                    <div class="lookup-meta">
+                      <span>${escapeHTML(q.openingLabel)}</span>
+                      <span class="essay-slot">${escapeHTML(q.extra ? `${q.extra} → ${q.theme}` : q.theme)}</span>
+                    </div>
+                  </button>
+                `).join('')}
+              </div>
+            </article>
           </div>
-        </article>
+
+          <div class="essay-assembler-right">
+            <article class="essay-card" id="assembledOutputCard">
+              <div class="assembler-actions">
+                <h3 class="essay-card-title">实时组装成文</h3>
+                <span class="word-count-chip">精准 ${asm.wordCount} 词</span>
+              </div>
+              <div class="assembled-paper">
+                <p>${asm.p1HTML}</p>
+                <p>${asm.p2HTML}</p>
+                <p>${asm.p3HTML}</p>
+              </div>
+              <div class="assembler-actions">
+                <button type="button" class="ghost-btn" data-essay-action="speak-essay" data-speak="${escapeHTML(asm.fullPlain)}">整篇朗读</button>
+                <button type="button" class="action-btn" data-essay-action="copy-essay" data-copy="${escapeHTML(asm.fullPlain)}">复制整篇成文</button>
+              </div>
+            </article>
+          </div>
+        </div>
       `;
     } else if (state.essayTab === 'samples') {
       const checks = state.essayChecks.checklist || {};
@@ -1279,34 +1450,36 @@
           }).join('')}
         </article>
 
-        ${d.samples.map((s) => {
-          const fullText = s.paragraphs.join('\n\n');
-          const highlightTheme = (p) => {
-            let h = escapeHTML(p);
-            const terms = [s.theme, s.extra].filter(Boolean);
-            terms.forEach((t) => {
-              const re = new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-              h = h.replace(re, '<span class="essay-slot">$1</span>');
-            });
-            return h;
-          };
-          return `
-            <article class="essay-card">
-              <div class="essay-card-head">
-                <div class="essay-card-title-wrap">
-                  <span class="essay-badge essay-badge--skeleton">${escapeHTML(s.meta)}</span>
-                  <h3 class="essay-card-title">${escapeHTML(s.title)}</h3>
+        <div class="essay-grid-2">
+          ${d.samples.map((s) => {
+            const fullText = s.paragraphs.join('\n\n');
+            const highlightTheme = (p) => {
+              let h = escapeHTML(p);
+              const terms = [s.theme, s.extra].filter(Boolean);
+              terms.forEach((t) => {
+                const re = new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+                h = h.replace(re, '<span class="essay-slot">$1</span>');
+              });
+              return h;
+            };
+            return `
+              <article class="essay-card">
+                <div class="essay-card-head">
+                  <div class="essay-card-title-wrap">
+                    <span class="essay-badge essay-badge--skeleton">${escapeHTML(s.meta)}</span>
+                    <h3 class="essay-card-title">${escapeHTML(s.title)}</h3>
+                  </div>
+                  <button type="button" class="speak-btn" data-essay-action="speak-essay" data-speak="${escapeHTML(fullText)}" aria-label="朗读范文">${SPEAK_ICON_HTML}</button>
                 </div>
-                <button type="button" class="speak-btn" data-essay-action="speak-essay" data-speak="${escapeHTML(fullText)}" aria-label="朗读范文">${SPEAK_ICON_HTML}</button>
-              </div>
-              <p class="sample-prompt"><strong>原题：</strong>${escapeHTML(s.prompt)}<br><strong>10 秒拆解：</strong>${escapeHTML(s.breakdown)}</p>
-              <div class="assembled-paper">
-                ${s.paragraphs.map((p) => `<p class="text-skeleton">${highlightTheme(p)}</p>`).join('')}
-              </div>
-              <p class="sample-comment"><strong>点评：</strong>${escapeHTML(s.comment)}</p>
-            </article>
-          `;
-        }).join('')}
+                <p class="sample-prompt"><strong>原题：</strong>${escapeHTML(s.prompt)}<br><strong>10 秒拆解：</strong>${escapeHTML(s.breakdown)}</p>
+                <div class="assembled-paper">
+                  ${s.paragraphs.map((p) => `<p class="text-skeleton">${highlightTheme(p)}</p>`).join('')}
+                </div>
+                <p class="sample-comment"><strong>点评：</strong>${escapeHTML(s.comment)}</p>
+              </article>
+            `;
+          }).join('')}
+        </div>
       `;
     }
 
@@ -1347,8 +1520,12 @@
     [
       [el.navListBtn, isList],
       [el.navCardBtn, isCard],
-      [el.navEssayBtn, isEssay]
+      [el.navEssayBtn, isEssay],
+      [el.sideNavListBtn, isList],
+      [el.sideNavCardBtn, isCard],
+      [el.sideNavEssayBtn, isEssay]
     ].forEach(([btn, active]) => {
+      if (!btn) return;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-current', active ? 'page' : 'false');
     });
@@ -1588,10 +1765,72 @@
     switchView('card', { onlyDue: hasDue });
   });
 
-  /* Bottom Navigation */
+  /* Bottom & iPad Sidebar Navigation */
   el.navListBtn.addEventListener('click', () => switchView('list'));
   el.navCardBtn.addEventListener('click', () => switchView('card'));
   el.navEssayBtn.addEventListener('click', () => switchView('essay'));
+
+  if (el.sideNavListBtn) el.sideNavListBtn.addEventListener('click', () => switchView('list'));
+  if (el.sideNavCardBtn) el.sideNavCardBtn.addEventListener('click', () => switchView('card'));
+  if (el.sideNavEssayBtn) el.sideNavEssayBtn.addEventListener('click', () => switchView('essay'));
+
+  if (el.sideStartDueBtn) {
+    el.sideStartDueBtn.addEventListener('click', () => {
+      const hasDue = getBatchScopedWords().some((w) => isDue(w.id));
+      switchView('card', { onlyDue: hasDue });
+    });
+  }
+
+  if (el.sidebarBatchList) {
+    el.sidebarBatchList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-side-batch]');
+      if (!btn) return;
+      haptic(5);
+      state.filterBatch = btn.dataset.sideBatch;
+      el.batchSelect.value = state.filterBatch;
+      state.expandedId = null;
+      if (state.view === 'essay') {
+        switchView('list');
+      } else {
+        refreshAll();
+      }
+    });
+  }
+
+  if (el.inspectorInner) {
+    el.inspectorInner.addEventListener('click', (e) => {
+      const actEl = e.target.closest('[data-insp-action]');
+      if (!actEl) return;
+      const act = actEl.dataset.inspAction;
+      if (act === 'prev') { haptic(5); stepInspector(-1); return; }
+      if (act === 'next') { haptic(5); stepInspector(1); return; }
+
+      const id = el.inspectorInner.dataset.id;
+      const item = getWordById(id);
+      if (!item) return;
+
+      if (act === 'speak') { speakText(item.word, actEl); return; }
+      if (act === 'speak-sentence') { speakText(item.sentence, actEl); return; }
+      if (act === 'grade') {
+        const grade = actEl.dataset.grade;
+        setStatus(id, grade);
+        haptic(grade === 'mastered' ? [8, 22, 10] : 8);
+        updateSummary(true);
+        if (state.filterStatus !== 'all' && state.filterStatus !== grade) {
+          renderWordList();
+        } else {
+          patchRowStatusInPlace(id);
+        }
+        showToast(`已标记「${item.word}」为${STATUS_META[grade].label}`);
+      }
+    });
+  }
+
+  if (splitMedia && splitMedia.addEventListener) {
+    splitMedia.addEventListener('change', () => {
+      if (state.view === 'list') renderWordList();
+    });
+  }
 
   /* Flashcard Controls */
   el.onlyDueBtn.addEventListener('click', () => { haptic(5); state.onlyDueCards = !state.onlyDueCards; buildDeck(false); });
@@ -1713,8 +1952,10 @@
         state.assembler.extra = q.extra || state.assembler.extra;
         state.assembler.customLead = '';
         renderEssayView(false);
-        const card = document.getElementById('assembledOutputCard');
-        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (!isSplitView()) {
+          const card = document.getElementById('assembledOutputCard');
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
         showToast(`已套用「${q.exam}」`);
       }
       return;
@@ -1809,7 +2050,7 @@
     renderEssayView(false);
   });
 
-  /* Desktop Keyboard Shortcuts */
+  /* Desktop & iPad Magic Keyboard Shortcuts */
   document.addEventListener('keydown', (e) => {
     const tag = document.activeElement && document.activeElement.tagName;
     const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
@@ -1820,7 +2061,28 @@
       return;
     }
 
-    if (typing || state.view !== 'card' || state.deckCompleted || state.deck.length === 0) return;
+    if (typing) return;
+
+    /* List Split-View Keyboard Navigation */
+    if (state.view === 'list' && isSplitView()) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); stepInspector(1); return; }
+      if (e.key === 'ArrowUp') { e.preventDefault(); stepInspector(-1); return; }
+      const item = state.expandedId ? getWordById(state.expandedId) : null;
+      if (item) {
+        if (e.key.toLowerCase() === 'r') { speakText(item.word, el.inspectorInner.querySelector('.speak-btn')); return; }
+        if (e.key === '1' || e.key === '2' || e.key === '3') {
+          const grade = e.key === '1' ? 'unfamiliar' : e.key === '2' ? 'fuzzy' : 'mastered';
+          setStatus(item.id, grade);
+          updateSummary(true);
+          if (state.filterStatus !== 'all' && state.filterStatus !== grade) renderWordList();
+          else patchRowStatusInPlace(item.id);
+          showToast(`已标记「${item.word}」为${STATUS_META[grade].label}`);
+          return;
+        }
+      }
+    }
+
+    if (state.view !== 'card' || state.deckCompleted || state.deck.length === 0) return;
 
     if (e.code === 'Space') {
       e.preventDefault();

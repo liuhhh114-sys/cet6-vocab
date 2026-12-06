@@ -2261,54 +2261,616 @@ button:active:not(:disabled) {
   color: var(--accent-blue);
 }
 
-/* Desktop Centered Apple Sheet Layout */
+/* iPad Sidebar & Master-Detail Defaults (hidden on phones) */
+.app-layout {
+  min-height: 100dvh;
+  width: 100%;
+}
+
+.ipad-sidebar,
+.word-inspector {
+  display: none;
+}
+
+.list-master-detail,
+.list-master-col {
+  display: block;
+  min-width: 0;
+}
+
+/* Essay Desktop/iPad Grid Wrappers (stack on phone) */
+.essay-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.essay-assembler-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.essay-assembler-left,
+.essay-assembler-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* =====================================================
+   iPad PORTRAIT & SPLIT-VIEW ADAPTATION (768px – 1023px)
+   ===================================================== */
 @media (min-width: 768px) {
   body {
-    background: var(--bg-desktop);
-    padding: 0 24px;
+    background: var(--bg-canvas);
   }
 
   .app-shell {
-    max-width: 740px;
+    max-width: 980px;
     margin: 0 auto;
-    border-left: 1px solid var(--rule-hairline);
-    border-right: 1px solid var(--rule-hairline);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
   }
 
-  .bottom-nav {
-    max-width: 740px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-left: 1px solid var(--rule-hairline);
-    border-right: 1px solid var(--rule-hairline);
+  .topbar {
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 28px 14px;
   }
 
-  .topbar,
   .utility-shelf,
   .card-toolbar,
   .essay-controls {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding-left: 28px;
+    padding-right: 28px;
   }
 
   .word-list,
   .flashcard-stage,
   .essay-content {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding-left: 28px;
+    padding-right: 28px;
   }
 
   .srs-strip,
   .sample-banner,
   .sheet-footer,
   .card-progress-line {
-    margin-left: 24px;
-    margin-right: 24px;
+    margin-left: 28px;
+    margin-right: 28px;
+  }
+
+  .workspace {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* 2-Column iPad Portrait Word Grid */
+  .word-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+
+  .word-row.is-expanded {
+    grid-column: 1 / -1;
+  }
+
+  /* Spacious Centered iPad Flashcard */
+  .fc-deck-wrap,
+  .deck-done {
+    max-width: 600px;
+    width: 100%;
+    margin: 12px auto 0;
+  }
+
+  .flashcard {
+    padding: 24px 26px 24px;
+    min-height: 460px;
+  }
+
+  .fc-word {
+    font-size: 2.35rem;
+  }
+
+  /* iPad 2-Column Essay Cards */
+  .essay-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .essay-grid-2 .essay-card--wide {
+    grid-column: 1 / -1;
+  }
+
+  /* Floating iPadOS 18 Capsule Tab Dock */
+  .bottom-nav {
+    left: 50%;
+    right: auto;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    width: 440px;
+    height: 60px;
+    padding: 5px 6px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--rule-hairline);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  .nav-pill-thumb {
+    top: 5px;
+    bottom: 5px;
+    left: 6px;
+    width: calc((100% - 20px) / 3);
+    border-radius: var(--radius-pill);
+  }
+
+  .nav-tab {
+    flex-direction: row;
+    gap: 7px;
+    font-size: 0.84rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .toast {
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   }
 
   .desktop-hint { display: inline; }
   .shelf-select { max-width: 220px; }
-  .batch-pill { max-width: 240px; }
+  .batch-pill { max-width: 260px; }
+}
+
+/* =====================================================
+   iPad LANDSCAPE & DESKTOP SPLIT SHELL (>= 1024px)
+   ===================================================== */
+@media (min-width: 1024px) {
+  .app-layout {
+    display: grid;
+    grid-template-columns: 238px minmax(0, 1fr);
+    min-height: 100dvh;
+    max-width: 1520px;
+    margin: 0 auto;
+    background: var(--bg-canvas);
+  }
+
+  /* Frosted Native iPadOS Left Sidebar */
+  .ipad-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow-y: auto;
+    padding: calc(18px + env(safe-area-inset-top, 0px)) 14px calc(18px + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-left, 0px));
+    background: rgba(246, 246, 250, 0.94);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    backdrop-filter: saturate(180%) blur(24px);
+    border-right: 1px solid var(--rule-hairline);
+    z-index: 35;
+  }
+
+  .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px 2px;
+  }
+
+  .sidebar-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--accent-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0, 122, 255, 0.28);
+  }
+
+  .sidebar-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+    line-height: 1.2;
+  }
+
+  .sidebar-sub {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .side-nav-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink-secondary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .side-nav-btn.is-active {
+    background: var(--accent-blue);
+    color: #FFFFFF;
+    box-shadow: 0 2px 10px rgba(0, 122, 255, 0.25);
+  }
+
+  .side-count {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: rgba(60, 60, 67, 0.08);
+    color: var(--ink-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .side-count--due {
+    background: var(--hl-unfamiliar-bg);
+    color: var(--hl-unfamiliar-ink);
+  }
+
+  .side-nav-btn.is-active .side-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+  }
+
+  .sidebar-srs-card {
+    background: var(--bg-surface);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .sidebar-srs-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .sidebar-section-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+    padding: 0 2px;
+  }
+
+  .sidebar-srs-due {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sidebar-density {
+    margin-bottom: 0;
+  }
+
+  .sidebar-review-btn {
+    width: 100%;
+    min-height: 36px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--accent-blue-soft);
+    color: var(--accent-blue-ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .sidebar-batches {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .sidebar-batch-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .side-batch-btn {
+    width: 100%;
+    min-height: 38px;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+  }
+
+  .side-batch-btn span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .side-batch-btn.is-active {
+    background: var(--bg-surface);
+    color: var(--accent-blue-ink);
+    font-weight: 600;
+    box-shadow: var(--shadow-pill);
+  }
+
+  .side-batch-num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .sidebar-kb-hint {
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    background: rgba(60, 60, 67, 0.05);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .sidebar-kb-hint code {
+    font-family: var(--font-mono);
+    background: var(--bg-surface);
+    padding: 1px 5px;
+    border-radius: 5px;
+    color: var(--ink-primary);
+    font-size: 0.68rem;
+  }
+
+  /* Right Main Pane */
+  .app-shell {
+    max-width: none;
+    width: 100%;
+    padding-left: 0;
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  .bottom-nav {
+    display: none;
+  }
+
+  .workspace {
+    padding-bottom: 32px;
+  }
+
+  .toast {
+    bottom: 24px;
+    left: calc(50% + 119px);
+  }
+
+  .srs-strip,
+  .select-wrap {
+    display: none;
+  }
+
+  /* iPad Landscape Master-Detail Split View for Vocabulary List */
+  .list-master-detail {
+    display: grid;
+    grid-template-columns: minmax(270px, 0.9fr) minmax(340px, 1.15fr);
+    gap: 16px;
+    padding: 6px 24px 16px;
+    align-items: start;
+  }
+
+  .list-master-col .word-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .list-master-col .word-row {
+    padding: 13px 14px;
+  }
+
+  /* Collapse inline accordion on split view; detail lives in sticky right inspector */
+  .list-master-col .row-detail-collapse {
+    display: none;
+  }
+
+  .list-master-col .word-list.has-focus .word-row:not(.is-expanded) {
+    opacity: 1;
+  }
+
+  .list-master-col .word-row.is-expanded {
+    background: var(--accent-blue-soft);
+    border-color: rgba(0, 122, 255, 0.36);
+    box-shadow: var(--shadow-pill);
+  }
+
+  /* Sticky Reading Inspector Card */
+  .word-inspector {
+    display: block;
+    position: sticky;
+    top: 118px;
+    min-width: 0;
+  }
+
+  .inspector-inner {
+    background: var(--bg-surface);
+    border-radius: var(--radius-xl);
+    padding: 20px 22px;
+    max-height: calc(100dvh - 134px);
+    overflow-y: auto;
+    box-shadow: var(--shadow-elevated);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: softRise 220ms var(--ease-spring) both;
+  }
+
+  .insp-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .insp-word {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+    color: var(--ink-primary);
+  }
+
+  .insp-ipa-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+
+  .insp-meaning {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    line-height: 1.55;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule-hairline);
+  }
+
+  .insp-footer-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule-hairline);
+  }
+
+  .insp-pos-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Essay Side-by-Side Live Assembler on iPad Landscape */
+  .essay-assembler-split {
+    grid-template-columns: minmax(300px, 1fr) minmax(340px, 1.1fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  .essay-assembler-right {
+    position: sticky;
+    top: 108px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .app-layout {
+    grid-template-columns: 264px minmax(0, 1fr);
+  }
+
+  .toast {
+    left: calc(50% + 132px);
+  }
+
+  .list-master-detail {
+    grid-template-columns: minmax(330px, 410px) minmax(0, 1fr);
+    gap: 20px;
+    padding: 6px 28px 16px;
+  }
+
+  .inspector-inner {
+    padding: 24px 26px;
+    gap: 14px;
+  }
+
+  .insp-word {
+    font-size: 1.9rem;
+  }
+}
+
+/* =====================================================
+   INPUT-METHOD ADAPTATION (iPad Touch / Pencil vs Mouse)
+   ===================================================== */
+@media (pointer: coarse) {
+  .side-nav-btn,
+  .side-batch-btn,
+  .filter-chip,
+  .toolbar-chip,
+  .seg-btn,
+  .pick-btn {
+    min-height: 40px;
+  }
+
+  .speak-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .pass-dot {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (hover: hover) {
+  .side-nav-btn:not(.is-active):hover,
+  .side-batch-btn:not(.is-active):hover {
+    background: rgba(60, 60, 67, 0.06);
+    color: var(--ink-primary);
+  }
+
+  .sidebar-review-btn:hover {
+    background: var(--accent-blue);
+    color: #FFFFFF;
+  }
+
+  .word-row:not(.is-expanded):hover {
+    border-color: rgba(60, 60, 67, 0.14);
+  }
+}
+
+@media (hover: none) {
+  .mask-strip:hover,
+  .hint-toggle-btn:hover,
+  .sentence-speak-btn:hover,
+  .lookup-row:hover {
+    background: var(--bg-subtle);
+    border-color: var(--rule-strong);
+    color: var(--ink-secondary);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2320,6 +2882,7 @@ button:active:not(:disabled) {
   .essay-en-box.just-revealed,
   .is-popping,
   .pass-dot.is-checked,
+  .inspector-inner,
   .speak-wave i {
     animation: none !important;
   }
