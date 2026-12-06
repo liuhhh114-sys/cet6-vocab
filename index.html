@@ -198,8 +198,13 @@
         </div>
 
         <div class="flashcard-stage" id="flashcardStage">
-          <article class="flashcard" id="flashcard">
-            <div class="fc-meta-row">
+          <div class="fc-deck-wrap" id="fcDeckWrap">
+            <div class="fc-stack-back fc-stack-back--2" aria-hidden="true"></div>
+            <div class="fc-stack-back fc-stack-back--1" aria-hidden="true"></div>
+            <article class="flashcard" id="flashcard">
+              <div class="swipe-badge swipe-badge--left" id="swipeBadgeLeft" aria-hidden="true">生疏 · 本轮回炉</div>
+              <div class="swipe-badge swipe-badge--right" id="swipeBadgeRight" aria-hidden="true">已掌握</div>
+              <div class="fc-meta-row">
               <div class="fc-meta-left">
                 <span class="fc-batch" id="fcBatch">—</span>
                 <span class="requeue-pill" id="fcRequeuePill" hidden>本轮回炉</span>
@@ -274,12 +279,20 @@
               </div>
               <div class="fc-nav-row">
                 <button type="button" class="ghost-btn" id="fcPrevBtn">上一个</button>
+                <span class="swipe-hint-note">左滑生疏 · 右滑已掌握</span>
                 <button type="button" class="ghost-btn" id="fcSkipBtn">跳过此词</button>
               </div>
             </div>
           </article>
+          </div>
 
           <div class="deck-done" id="deckDone" hidden>
+            <div class="done-check-ring" aria-hidden="true">
+              <svg class="done-check-svg" viewBox="0 0 48 48">
+                <circle class="done-circle" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                <path class="done-tick" d="M14.5 24.5 21 31 34 17.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
             <h2 class="done-title">本轮闪卡自测已完成</h2>
             <p class="done-summary" id="doneSummary"></p>
             <div class="done-actions">
@@ -301,6 +314,7 @@
       <section class="view-panel" id="essayView" aria-label="作文模板背诵" hidden>
         <div class="essay-controls">
           <div class="segmented-control" id="essaySubTabs" role="tablist" aria-label="作文模板分区">
+            <span class="seg-thumb" id="essaySegThumb" aria-hidden="true"></span>
             <button type="button" class="seg-btn is-active" data-essay-tab="skeleton" role="tab" aria-selected="true">核心骨架</button>
             <button type="button" class="seg-btn" data-essay-tab="blocks" role="tab" aria-selected="false">A/B/C插块</button>
             <button type="button" class="seg-btn" data-essay-tab="assembler" role="tab" aria-selected="false">考场组装</button>
@@ -323,7 +337,8 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-    <nav class="bottom-nav" aria-label="主模式切换">
+    <nav class="bottom-nav" id="bottomNav" aria-label="主模式切换">
+      <span class="nav-pill-thumb" id="navPillThumb" aria-hidden="true"></span>
       <button type="button" class="nav-tab is-active" id="navListBtn" data-view="list" aria-current="page">
         <svg class="ico" viewBox="0 0 20 20" aria-hidden="true">
           <path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
