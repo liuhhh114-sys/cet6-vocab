@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T10:45:00Z",
+  "title": "Design System: CET-6 精读词本",
+  "extensions": {
+    "colorMeta": {
+      "bg-header": {
+        "role": "primary",
+        "displayName": "Ink Navy",
+        "canonical": "#1B2432",
+        "tonalRamp": [
+          "oklch(16% 0.025 256)",
+          "oklch(24% 0.032 256)",
+          "oklch(34% 0.036 256)",
+          "oklch(46% 0.034 256)",
+          "oklch(58% 0.028 256)",
+          "oklch(72% 0.020 256)",
+          "oklch(86% 0.012 256)",
+          "oklch(95% 0.006 256)"
+        ]
+      },
+      "bg-header-elev": {
+        "role": "primary",
+        "displayName": "Elevated Ink Navy",
+        "canonical": "#263347",
+        "tonalRamp": [
+          "oklch(18% 0.030 256)",
+          "oklch(28% 0.038 256)",
+          "oklch(38% 0.042 256)",
+          "oklch(50% 0.038 256)",
+          "oklch(62% 0.030 256)",
+          "oklch(75% 0.022 256)",
+          "oklch(88% 0.012 256)",
+          "oklch(95% 0.006 256)"
+        ]
+      },
+      "hl-unfamiliar-bg": {
+        "role": "secondary",
+        "displayName": "Unfamiliar Rose Wash",
+        "canonical": "#FECDD3",
+        "tonalRamp": [
+          "oklch(18% 0.070 12)",
+          "oklch(30% 0.115 12)",
+          "oklch(44% 0.145 12)",
+          "oklch(58% 0.155 12)",
+          "oklch(72% 0.125 12)",
+          "oklch(84% 0.080 12)",
+          "oklch(90% 0.052 12)",
+          "oklch(96% 0.020 12)"
+        ]
+      },
+      "hl-unfamiliar-border": {
+        "role": "secondary",
+        "displayName": "Unfamiliar Rose Border",
+        "canonical": "#F490A0",
+        "tonalRamp": [
+          "oklch(18% 0.075 12)",
+          "oklch(30% 0.120 12)",
+          "oklch(44% 0.155 12)",
+          "oklch(58% 0.165 12)",
+          "oklch(74% 0.122 12)",
+          "oklch(84% 0.082 12)",
+          "oklch(91% 0.045 12)",
+          "oklch(96% 0.018 12)"
+        ]
+      },
+      "hl-unfamiliar-ink": {
+        "role": "secondary",
+        "displayName": "Unfamiliar Rose Ink",
+        "canonical": "#881337",
+        "tonalRamp": [
+          "oklch(18% 0.085 6)",
+          "oklch(30% 0.130 6)",
+          "oklch(38% 0.148 6)",
+          "oklch(52% 0.158 6)",
+          "oklch(66% 0.132 6)",
+          "oklch(79% 0.090 6)",
+          "oklch(89% 0.048 6)",
+          "oklch(96% 0.018 6)"
+        ]
+      },
+      "hl-unfamiliar-bar": {
+        "role": "secondary",
+        "displayName": "Unfamiliar Rose Bar",
+        "canonical": "#FB7185",
+        "tonalRamp": [
+          "oklch(18% 0.085 15)",
+          "oklch(30% 0.135 15)",
+          "oklch(44% 0.175 15)",
+          "oklch(58% 0.190 15)",
+          "oklch(69% 0.172 15)",
+          "oklch(81% 0.112 15)",
+          "oklch(90% 0.056 15)",
+          "oklch(96% 0.020 15)"
+        ]
+      },
+      "hl-fuzzy-bg": {
+        "role": "secondary",
+        "displayName": "Fuzzy Lemon Wash",
+        "canonical": "#FEF08A",
+        "tonalRamp": [
+          "oklch(20% 0.045 96)",
+          "oklch(34% 0.078 96)",
+          "oklch(48% 0.105 96)",
+          "oklch(62% 0.130 96)",
+          "oklch(76% 0.145 96)",
+          "oklch(86% 0.135 96)",
+          "oklch(94% 0.115 96)",
+          "oklch(97% 0.055 96)"
+        ]
+      },
+      "hl-fuzzy-border": {
+        "role": "secondary",
+        "displayName": "Fuzzy Lemon Border",
+        "canonical": "#E5C835",
+        "tonalRamp": [
+          "oklch(20% 0.048 94)",
+          "oklch(34% 0.085 94)",
+          "oklch(48% 0.118 94)",
+          "oklch(62% 0.142 94)",
+          "oklch(75% 0.155 94)",
+          "oklch(83% 0.152 94)",
+          "oklch(92% 0.100 94)",
+          "oklch(97% 0.045 94)"
+        ]
+      },
+      "hl-fuzzy-ink": {
+        "role": "secondary",
+        "displayName": "Fuzzy Lemon Ink",
+        "canonical": "#6B3C0A",
+        "tonalRamp": [
+          "oklch(18% 0.055 62)",
+          "oklch(30% 0.088 62)",
+          "oklch(42% 0.102 62)",
+          "oklch(55% 0.110 62)",
+          "oklch(68% 0.100 62)",
+          "oklch(80% 0.075 62)",
+          "oklch(90% 0.042 62)",
+          "oklch(96% 0.018 62)"
+        ]
+      },
+      "hl-fuzzy-bar": {
+        "role": "secondary",
+        "displayName": "Fuzzy Lemon Bar",
+        "canonical": "#FACC15",
+        "tonalRamp": [
+          "oklch(20% 0.050 92)",
+          "oklch(34% 0.090 92)",
+          "oklch(48% 0.125 92)",
+          "oklch(62% 0.155 92)",
+          "oklch(76% 0.175 92)",
+          "oklch(86% 0.175 92)",
+          "oklch(93% 0.115 92)",
+          "oklch(97% 0.050 92)"
+        ]
+      },
+      "hl-mastered-bg": {
+        "role": "secondary",
+        "displayName": "Mastered Mint Wash",
+        "canonical": "#BBF7D0",
+        "tonalRamp": [
+          "oklch(18% 0.048 150)",
+          "oklch(32% 0.085 150)",
+          "oklch(46% 0.115 150)",
+          "oklch(60% 0.130 150)",
+          "oklch(74% 0.120 150)",
+          "oklch(85% 0.095 150)",
+          "oklch(92% 0.076 150)",
+          "oklch(97% 0.030 150)"
+        ]
+      },
+      "hl-mastered-border": {
+        "role": "secondary",
+        "displayName": "Mastered Mint Border",
+        "canonical": "#6EE09B",
+        "tonalRamp": [
+          "oklch(18% 0.052 150)",
+          "oklch(32% 0.092 150)",
+          "oklch(46% 0.125 150)",
+          "oklch(60% 0.145 150)",
+          "oklch(74% 0.145 150)",
+          "oklch(82% 0.135 150)",
+          "oklch(91% 0.075 150)",
+          "oklch(97% 0.028 150)"
+        ]
+      },
+      "hl-mastered-ink": {
+        "role": "secondary",
+        "displayName": "Mastered Mint Ink",
+        "canonical": "#14532D",
+        "tonalRamp": [
+          "oklch(18% 0.055 152)",
+          "oklch(30% 0.088 152)",
+          "oklch(39% 0.098 152)",
+          "oklch(52% 0.115 152)",
+          "oklch(66% 0.110 152)",
+          "oklch(79% 0.088 152)",
+          "oklch(90% 0.052 152)",
+          "oklch(96% 0.022 152)"
+        ]
+      },
+      "hl-mastered-bar": {
+        "role": "secondary",
+        "displayName": "Mastered Mint Bar",
+        "canonical": "#4ADE80",
+        "tonalRamp": [
+          "oklch(18% 0.055 148)",
+          "oklch(32% 0.100 148)",
+          "oklch(46% 0.140 148)",
+          "oklch(60% 0.168 148)",
+          "oklch(74% 0.175 148)",
+          "oklch(80% 0.168 148)",
+          "oklch(91% 0.085 148)",
+          "oklch(97% 0.030 148)"
+        ]
+      },
+      "focus-ring": {
+        "role": "tertiary",
+        "displayName": "Focus Cobalt",
+        "canonical": "#1D4ED8",
+        "tonalRamp": [
+          "oklch(18% 0.095 262)",
+          "oklch(30% 0.155 262)",
+          "oklch(44% 0.210 262)",
+          "oklch(52% 0.220 262)",
+          "oklch(64% 0.175 262)",
+          "oklch(77% 0.115 262)",
+          "oklch(89% 0.052 262)",
+          "oklch(96% 0.018 262)"
+        ]
+      },
+      "bg-desk": {
+        "role": "neutral",
+        "displayName": "Desk Linen",
+        "canonical": "#EAECE6",
+        "tonalRamp": [
+          "oklch(18% 0.008 110)",
+          "oklch(30% 0.009 110)",
+          "oklch(44% 0.010 110)",
+          "oklch(58% 0.010 110)",
+          "oklch(72% 0.010 110)",
+          "oklch(84% 0.009 110)",
+          "oklch(94% 0.008 110)",
+          "oklch(98% 0.004 110)"
+        ]
+      },
+      "bg-paper": {
+        "role": "neutral",
+        "displayName": "Reading Paper",
+        "canonical": "#FCFCFA",
+        "tonalRamp": [
+          "oklch(18% 0.005 105)",
+          "oklch(32% 0.006 105)",
+          "oklch(46% 0.006 105)",
+          "oklch(60% 0.006 105)",
+          "oklch(74% 0.006 105)",
+          "oklch(86% 0.005 105)",
+          "oklch(95% 0.004 105)",
+          "oklch(99% 0.003 105)"
+        ]
+      },
+      "bg-surface": {
+        "role": "neutral",
+        "displayName": "Pure White Surface",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(56% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(94% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      },
+      "bg-shelf": {
+        "role": "neutral",
+        "displayName": "Utility Shelf",
+        "canonical": "#F3F4F0",
+        "tonalRamp": [
+          "oklch(18% 0.007 108)",
+          "oklch(30% 0.008 108)",
+          "oklch(44% 0.008 108)",
+          "oklch(58% 0.008 108)",
+          "oklch(72% 0.008 108)",
+          "oklch(84% 0.007 108)",
+          "oklch(96% 0.006 108)",
+          "oklch(98% 0.003 108)"
+        ]
+      },
+      "bg-sentence": {
+        "role": "neutral",
+        "displayName": "Sentence Tint",
+        "canonical": "#F7F8F4",
+        "tonalRamp": [
+          "oklch(18% 0.007 108)",
+          "oklch(30% 0.008 108)",
+          "oklch(44% 0.008 108)",
+          "oklch(58% 0.008 108)",
+          "oklch(72% 0.008 108)",
+          "oklch(85% 0.007 108)",
+          "oklch(97% 0.006 108)",
+          "oklch(99% 0.003 108)"
+        ]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Primary Reading Ink",
+        "canonical": "#141C27",
+        "tonalRamp": [
+          "oklch(15% 0.020 256)",
+          "oklch(22% 0.024 256)",
+          "oklch(34% 0.025 256)",
+          "oklch(48% 0.022 256)",
+          "oklch(62% 0.018 256)",
+          "oklch(76% 0.014 256)",
+          "oklch(88% 0.008 256)",
+          "oklch(96% 0.004 256)"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Reading Ink",
+        "canonical": "#334050",
+        "tonalRamp": [
+          "oklch(18% 0.022 252)",
+          "oklch(28% 0.026 252)",
+          "oklch(37% 0.028 252)",
+          "oklch(50% 0.025 252)",
+          "oklch(64% 0.020 252)",
+          "oklch(78% 0.014 252)",
+          "oklch(89% 0.008 252)",
+          "oklch(96% 0.004 252)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Metadata Ink",
+        "canonical": "#4A5768",
+        "tonalRamp": [
+          "oklch(18% 0.020 252)",
+          "oklch(30% 0.024 252)",
+          "oklch(45% 0.026 252)",
+          "oklch(56% 0.024 252)",
+          "oklch(68% 0.018 252)",
+          "oklch(80% 0.012 252)",
+          "oklch(90% 0.007 252)",
+          "oklch(96% 0.003 252)"
+        ]
+      },
+      "ink-on-dark": {
+        "role": "neutral",
+        "displayName": "On-Dark White",
+        "canonical": "#F8FAFC",
+        "tonalRamp": [
+          "oklch(18% 0.010 245)",
+          "oklch(32% 0.010 245)",
+          "oklch(46% 0.010 245)",
+          "oklch(60% 0.010 245)",
+          "oklch(74% 0.009 245)",
+          "oklch(86% 0.008 245)",
+          "oklch(94% 0.006 245)",
+          "oklch(98% 0.004 245)"
+        ]
+      },
+      "ink-on-dark-muted": {
+        "role": "neutral",
+        "displayName": "On-Dark Muted",
+        "canonical": "#C5D1E2",
+        "tonalRamp": [
+          "oklch(18% 0.020 252)",
+          "oklch(32% 0.024 252)",
+          "oklch(46% 0.026 252)",
+          "oklch(60% 0.026 252)",
+          "oklch(74% 0.024 252)",
+          "oklch(85% 0.022 252)",
+          "oklch(92% 0.014 252)",
+          "oklch(97% 0.006 252)"
+        ]
+      },
+      "rule-hairline": {
+        "role": "neutral",
+        "displayName": "Subtle Hairline",
+        "canonical": "#E2E6EC",
+        "tonalRamp": [
+          "oklch(18% 0.010 250)",
+          "oklch(32% 0.012 250)",
+          "oklch(46% 0.012 250)",
+          "oklch(60% 0.012 250)",
+          "oklch(74% 0.012 250)",
+          "oklch(85% 0.010 250)",
+          "oklch(92% 0.009 250)",
+          "oklch(97% 0.004 250)"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "#CBD2DB",
+        "tonalRamp": [
+          "oklch(18% 0.012 250)",
+          "oklch(32% 0.014 250)",
+          "oklch(46% 0.015 250)",
+          "oklch(60% 0.015 250)",
+          "oklch(74% 0.014 250)",
+          "oklch(86% 0.013 250)",
+          "oklch(93% 0.008 250)",
+          "oklch(97% 0.004 250)"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Dark Rule",
+        "canonical": "#334257",
+        "tonalRamp": [
+          "oklch(18% 0.024 255)",
+          "oklch(28% 0.030 255)",
+          "oklch(38% 0.032 255)",
+          "oklch(50% 0.028 255)",
+          "oklch(64% 0.022 255)",
+          "oklch(78% 0.015 255)",
+          "oklch(89% 0.009 255)",
+          "oklch(96% 0.004 255)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display Headword",
+        "purpose": "Centered flashcard English headword for instant recognition during active recall."
+      },
+      "headline": {
+        "displayName": "List Headword",
+        "purpose": "Scannable English headword anchoring each ruled row in list mode."
+      },
+      "title": {
+        "displayName": "Rail & Section Title",
+        "purpose": "Sticky Ink Navy header brand title and compact state titles."
+      },
+      "body": {
+        "displayName": "Definition Body",
+        "purpose": "Chinese definitions in list rows, bounded to a 68ch reading measure."
+      },
+      "body-reading": {
+        "displayName": "Reading Sentence",
+        "purpose": "Original CET-6 English reading passages with generous 1.65 line-height for inline highlighter washes."
+      },
+      "label": {
+        "displayName": "Control & Badge Label",
+        "purpose": "Filter chips, status badges, bottom navigation labels, and compact utility buttons."
+      },
+      "mono": {
+        "displayName": "Tabular Metadata",
+        "purpose": "IPA phonetics, part-of-speech tags, live mastery counts, deck progress, and entry dates."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Shared decelerating curve for every state transition, progress fill, and highlighter sweep."
+      },
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "purpose": "Chips, speak buttons, mask strips, grade controls, and bottom navigation tabs."
+      },
+      {
+        "name": "duration-base",
+        "value": "180ms",
+        "purpose": "Global mask toggle and inline word-row focal expansion/dimming."
+      },
+      {
+        "name": "duration-sweep",
+        "value": "220ms",
+        "purpose": "Signature left-to-right highlighter sweep (clip-path) and flashcard progress line."
+      },
+      {
+        "name": "duration-density",
+        "value": "240ms",
+        "purpose": "Sticky topbar 3-segment mastery density bar width transitions."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Collapses all animation and transition durations under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-base",
+        "value": "390px"
+      },
+      {
+        "name": "desktop-sheet",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast Ink Navy primary action used for flashcard reveal and empty/error recovery.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">显示释义与语境</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; padding: 8px 16px; background: var(--bg-header, #1B2432); color: var(--ink-on-dark, #F8FAFC); border: 1px solid var(--bg-header, #1B2432); border-radius: var(--radius-xs, 2px); font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: background-color 150ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-primary:hover { background: var(--bg-header-elev, #263347); } .ds-btn-primary:focus-visible { outline: 2px solid var(--focus-ring, #1D4ED8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Global Mask Toggle",
+      "kind": "button",
+      "refersTo": "button-mask-toggle",
+      "description": "Header recall toggle that hides or reveals all Chinese meanings, lighting up in Fuzzy Lemon Wash when active.",
+      "html": "<div class=\"ds-header-strip\"><button type=\"button\" class=\"ds-mask-toggle\" aria-pressed=\"false\"><svg class=\"ds-ico\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M2.5 10s3-5.2 7.5-5.2S17.5 10 17.5 10s-3 5.2-7.5 5.2S2.5 10 2.5 10Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linejoin=\"round\"/><circle cx=\"10\" cy=\"10\" r=\"2.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"/></svg><span>遮盖释义</span></button><button type=\"button\" class=\"ds-mask-toggle\" aria-pressed=\"true\"><svg class=\"ds-ico\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M2.5 10s3-5.2 7.5-5.2S17.5 10 17.5 10s-3 5.2-7.5 5.2S2.5 10 2.5 10Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linejoin=\"round\"/><circle cx=\"10\" cy=\"10\" r=\"2.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"/></svg><span>显示释义</span></button></div>",
+      "css": ".ds-header-strip { display: flex; gap: 8px; padding: 10px 12px; background: var(--bg-header, #1B2432); border-radius: var(--radius-xs, 2px); } .ds-ico { width: 18px; height: 18px; flex-shrink: 0; } .ds-mask-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; min-height: 36px; border: 1px solid rgba(248, 250, 252, 0.28); border-radius: var(--radius-xs, 2px); background: var(--bg-surface, #FFFFFF); color: var(--bg-header, #1B2432); font-size: 0.8125rem; font-weight: 600; cursor: pointer; transition: background-color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), border-color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-mask-toggle[aria-pressed=\"true\"] { background: var(--hl-fuzzy-bg, #FEF08A); color: var(--ink-primary, #141C27); border-color: var(--hl-fuzzy-border, #E5C835); } .ds-mask-toggle:focus-visible { outline: 2px solid var(--hl-fuzzy-bg, #FEF08A); outline-offset: 2px; }"
+    },
+    {
+      "name": "Mastery Filter Chips",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Horizontal mastery filter strip pairing geometric SVG shape marks with tabular monospace counts.",
+      "html": "<div class=\"ds-chip-strip\"><button type=\"button\" class=\"ds-chip is-active\">全部 <span class=\"ds-chip-num\">12</span></button><button type=\"button\" class=\"ds-chip\"><svg class=\"ds-ico-sm ds-st-u\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4\" fill=\"currentColor\"/></svg>生疏 <span class=\"ds-chip-num\">6</span></button><button type=\"button\" class=\"ds-chip\"><svg class=\"ds-ico-sm ds-st-f\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M6 2a4 4 0 0 0 0 8Z\" fill=\"currentColor\"/></svg>模糊 <span class=\"ds-chip-num\">4</span></button><button type=\"button\" class=\"ds-chip\"><svg class=\"ds-ico-sm ds-st-m\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M2.5 6.2 5 8.7 9.6 3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>掌握 <span class=\"ds-chip-num\">2</span></button></div>",
+      "css": ".ds-chip-strip { display: flex; flex-wrap: wrap; gap: 5px; } .ds-ico-sm { width: 13px; height: 13px; flex-shrink: 0; } .ds-st-u { color: var(--hl-unfamiliar-ink, #881337); } .ds-st-f { color: var(--hl-fuzzy-ink, #6B3C0A); } .ds-st-m { color: var(--hl-mastered-ink, #14532D); } .ds-chip { display: inline-flex; align-items: center; gap: 3px; padding: 5px 7px; min-height: 32px; font-size: 0.75rem; font-weight: 600; color: var(--ink-secondary, #334050); background: var(--bg-surface, #FFFFFF); border: 1px solid var(--rule-strong, #CBD2DB); border-radius: var(--radius-xs, 2px); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 150ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), color 150ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), border-color 150ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-chip:hover { border-color: var(--bg-header, #1B2432); color: var(--ink-primary, #141C27); } .ds-chip.is-active { background: var(--bg-header, #1B2432); color: var(--ink-on-dark, #F8FAFC); border-color: var(--bg-header, #1B2432); } .ds-chip:focus-visible { outline: 2px solid var(--focus-ring, #1D4ED8); outline-offset: 2px; } .ds-chip-num { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.6875rem; opacity: 0.85; }"
+    },
+    {
+      "name": "Search Input Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Sharp 2px utility-shelf search box with inline magnifier icon and Ink Navy focus-within border shift.",
+      "html": "<label class=\"ds-search-box\"><svg class=\"ds-search-ico\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"9\" r=\"5.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"/><path d=\"M13.2 13.2 17 17\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"/></svg><input type=\"search\" class=\"ds-search-input\" placeholder=\"搜索单词、释义或批次…\"></label>",
+      "css": ".ds-search-box { display: flex; align-items: center; gap: 7px; background: var(--bg-surface, #FFFFFF); border: 1px solid var(--rule-strong, #CBD2DB); border-radius: var(--radius-xs, 2px); padding: 0 8px 0 10px; min-height: 38px; } .ds-search-box:focus-within { border-color: var(--bg-header, #1B2432); } .ds-search-ico { width: 18px; height: 18px; color: var(--ink-muted, #4A5768); flex-shrink: 0; } .ds-search-input { flex: 1; min-width: 0; border: none; background: transparent; padding: 7px 0; font-size: 0.875rem; color: var(--ink-primary, #141C27); outline: none; } .ds-search-input::placeholder { color: var(--ink-muted, #4A5768); }"
+    },
+    {
+      "name": "Annotated Word Row (Expanded)",
+      "kind": "card",
+      "refersTo": "card-word-row-expanded",
+      "description": "Signature inline-expanded reading row framed by Ink Navy rules with live sentence highlighter wash and pronunciation trigger.",
+      "html": "<article class=\"ds-word-row\"><div class=\"ds-row-head\"><div><span class=\"ds-word-text\">ubiquitous</span> <span class=\"ds-word-ipa\">/juːˈbɪkwɪtəs/</span></div><span class=\"ds-badge-fuzzy\"><svg class=\"ds-b-ico\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M6 2a4 4 0 0 0 0 8Z\" fill=\"currentColor\"/></svg>模糊</span></div><p class=\"ds-meaning\"><span class=\"ds-pos\">adj.</span>无处不在的；普遍存在的</p><div class=\"ds-sentence-box\"><p class=\"ds-sentence-en\">Smartphones have become <mark class=\"ds-hl-fuzzy\">ubiquitous</mark> tools for fragmented language study.</p><p class=\"ds-sentence-cn\">智能手机已成为碎片化语言学习无处不在的工具。</p></div></article>",
+      "css": ".ds-word-row { background: var(--bg-surface, #FFFFFF); border-top: 1px solid var(--bg-header, #1B2432); border-bottom: 1px solid var(--bg-header, #1B2432); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; } .ds-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .ds-word-text { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; color: var(--ink-primary, #141C27); } .ds-word-ipa { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.75rem; color: var(--ink-muted, #4A5768); margin-left: 6px; } .ds-badge-fuzzy { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; font-size: 0.75rem; font-weight: 600; border-radius: var(--radius-xs, 2px); background: var(--hl-fuzzy-bg, #FEF08A); border: 1px solid var(--hl-fuzzy-border, #E5C835); color: var(--hl-fuzzy-ink, #6B3C0A); } .ds-b-ico { width: 13px; height: 13px; } .ds-meaning { margin: 0; font-size: 0.9375rem; color: var(--ink-secondary, #334050); line-height: 1.5; } .ds-pos { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.75rem; font-weight: 600; color: var(--ink-muted, #4A5768); margin-right: 6px; } .ds-sentence-box { background: var(--bg-sentence, #F7F8F4); border: 1px solid var(--rule-hairline, #E2E6EC); border-radius: var(--radius-xs, 2px); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; } .ds-sentence-en { margin: 0; font-size: 0.875rem; line-height: 1.65; color: var(--ink-primary, #141C27); } .ds-sentence-cn { margin: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--ink-muted, #4A5768); } .ds-hl-fuzzy { display: inline-block; padding: 0 4px; border-radius: 2px; font-weight: 600; background: var(--hl-fuzzy-bg, #FEF08A); color: var(--hl-fuzzy-ink, #6B3C0A); }"
+    },
+    {
+      "name": "Mastery Density Bar",
+      "kind": "custom",
+      "refersTo": "badge-unfamiliar",
+      "description": "Signature 5px proportional mastery bar inside the sticky Ink Navy header paired with shape-coded tabular counts.",
+      "html": "<div class=\"ds-density-wrap\"><div class=\"ds-density-track\"><span class=\"ds-seg-u\" style=\"width:50%\"></span><span class=\"ds-seg-f\" style=\"width:33%\"></span><span class=\"ds-seg-m\" style=\"width:17%\"></span></div><div class=\"ds-density-stats\"><span class=\"ds-stat\"><svg class=\"ds-leg-ico ds-leg-u\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4\" fill=\"currentColor\"/></svg>生疏 <strong>6</strong></span><span class=\"ds-stat\"><svg class=\"ds-leg-ico ds-leg-f\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M6 2a4 4 0 0 0 0 8Z\" fill=\"currentColor\"/></svg>模糊 <strong>4</strong></span><span class=\"ds-stat\"><svg class=\"ds-leg-ico ds-leg-m\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M2.5 6.2 5 8.7 9.6 3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>已掌握 <strong>2</strong></span><span class=\"ds-total\">12 词</span></div></div>",
+      "css": ".ds-density-wrap { background: var(--bg-header, #1B2432); padding: 12px 14px; border-radius: var(--radius-xs, 2px); color: var(--ink-on-dark-muted, #C5D1E2); font-variant-numeric: tabular-nums; } .ds-density-track { display: flex; height: 5px; gap: 2px; background: rgba(255, 255, 255, 0.14); overflow: hidden; margin-bottom: 7px; border-radius: 1px; } .ds-seg-u { background: var(--hl-unfamiliar-bar, #FB7185); height: 100%; transition: width 240ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-seg-f { background: var(--hl-fuzzy-bar, #FACC15); height: 100%; transition: width 240ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-seg-m { background: var(--hl-mastered-bar, #4ADE80); height: 100%; transition: width 240ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-density-stats { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.75rem; } .ds-stat { display: inline-flex; align-items: center; gap: 5px; } .ds-stat strong, .ds-total { color: var(--ink-on-dark, #F8FAFC); font-family: var(--font-mono, ui-monospace, monospace); font-weight: 600; } .ds-leg-ico { width: 11px; height: 11px; } .ds-leg-u { color: var(--hl-unfamiliar-bar, #FB7185); } .ds-leg-f { color: var(--hl-fuzzy-bar, #FACC15); } .ds-leg-m { color: var(--hl-mastered-bar, #4ADE80); }"
+    },
+    {
+      "name": "3-State Mastery Grade Bar",
+      "kind": "custom",
+      "refersTo": "badge-fuzzy",
+      "description": "Equal-width 3-column inline grading bar flooding each state with its calibrated rose, lemon, or mint highlighter triad.",
+      "html": "<div class=\"ds-grade-bar\"><button type=\"button\" class=\"ds-grade-btn ds-g-u\"><svg class=\"ds-g-ico\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4\" fill=\"currentColor\"/></svg>生疏</button><button type=\"button\" class=\"ds-grade-btn ds-g-f is-selected\"><svg class=\"ds-g-ico\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M6 2a4 4 0 0 0 0 8Z\" fill=\"currentColor\"/></svg>模糊</button><button type=\"button\" class=\"ds-grade-btn ds-g-m\"><svg class=\"ds-g-ico\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M2.5 6.2 5 8.7 9.6 3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>已掌握</button></div>",
+      "css": ".ds-grade-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .ds-g-ico { width: 13px; height: 13px; } .ds-grade-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 40px; padding: 7px 6px; font-size: 0.8125rem; font-weight: 600; border: 1px solid var(--rule-strong, #CBD2DB); border-radius: var(--radius-xs, 2px); background: var(--bg-surface, #FFFFFF); color: var(--ink-secondary, #334050); cursor: pointer; transition: background-color 150ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), border-color 150ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), color 150ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-g-u:hover, .ds-g-u.is-selected { background: var(--hl-unfamiliar-bg, #FECDD3); border-color: var(--hl-unfamiliar-border, #F490A0); color: var(--hl-unfamiliar-ink, #881337); } .ds-g-f:hover, .ds-g-f.is-selected { background: var(--hl-fuzzy-bg, #FEF08A); border-color: var(--hl-fuzzy-border, #E5C835); color: var(--hl-fuzzy-ink, #6B3C0A); } .ds-g-m:hover, .ds-g-m.is-selected { background: var(--hl-mastered-bg, #BBF7D0); border-color: var(--hl-mastered-border, #6EE09B); color: var(--hl-mastered-ink, #14532D); } .ds-grade-btn:focus-visible { outline: 2px solid var(--focus-ring, #1D4ED8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Bottom Thumb Navigation",
+      "kind": "nav",
+      "refersTo": "nav-bottom",
+      "description": "58px 2-column mode switcher anchored at the bottom thumb zone with a 2px Ink Navy top indicator.",
+      "html": "<nav class=\"ds-bottom-nav\"><button type=\"button\" class=\"ds-nav-tab is-active\"><svg class=\"ds-nav-ico\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M3.5 5.5h13M3.5 10h13M3.5 14.5h9\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"/></svg><span>词表速刷</span></button><button type=\"button\" class=\"ds-nav-tab\"><svg class=\"ds-nav-ico\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><rect x=\"3\" y=\"4.5\" width=\"14\" height=\"11\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"/><path d=\"M6.5 9h7M6.5 12h4.5\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"/></svg><span>闪卡自测</span></button></nav>",
+      "css": ".ds-bottom-nav { display: grid; grid-template-columns: 1fr 1fr; height: 58px; background: var(--bg-surface, #FFFFFF); border-top: 1px solid var(--rule-strong, #CBD2DB); } .ds-nav-ico { width: 18px; height: 18px; } .ds-nav-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: none; border-top: 2px solid transparent; background: transparent; color: var(--ink-muted, #4A5768); font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: color 150ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), background-color 150ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-nav-tab:hover { color: var(--ink-primary, #141C27); } .ds-nav-tab.is-active { color: var(--bg-header, #1B2432); border-top-color: var(--bg-header, #1B2432); background: var(--bg-sentence, #F7F8F4); } .ds-nav-tab:focus-visible { outline: 2px solid var(--focus-ring, #1D4ED8); outline-offset: -2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Highlighter-Annotated Reading Sheet",
+    "overview": "This visual system treats a mobile CET-6 vocabulary list like a crisp printed exam reading sheet annotated with real study markers rather than a stack of rounded consumer cards. A deep ink-navy header rail anchors the top of the viewport with an instant proportional mastery density bar, while the study surface below unfolds on daylight-white reading paper divided only by 1px structural hairlines.\n\nColor is reserved almost entirely for meaning and state. Three calibrated highlighter washes—rose for unfamiliar, lemon for fuzzy, and mint for mastered—live directly on the target word inside its original reading sentence, on status badges, and on inline grading controls, always paired with distinct geometric shape marks so status reads accurately in peripheral vision and without relying on hue alone. Interactions stay flat, immediate, and one-handed: tapping a word isolates it inline by gently dimming sibling rows instead of launching disruptive modals.\n\nThe visual language deliberately rejects soft floating card stacks, diffuse drop shadows, decorative gradients, and heavy webfont downloads so the notebook opens instantaneously on cellular networks and feels calm during rapid daily review.",
+    "keyCharacteristics": [
+      "Daylight-white paper ground (#FCFCFA) paired with a dark ink-navy structural rail (#1B2432) and cool-tinted utility shelves (#F3F4F0).",
+      "Zero drop shadows; all spatial hierarchy comes from 1px hairlines (#E2E6EC, #CBD2DB), subtle surface shifts, and inline focal dimming.",
+      "Three calibrated highlighter triads (rose, lemon, mint) that bind reading-sentence highlights, mastery badges, grade buttons, and the top density bar into one color-and-shape grammar.",
+      "Sharp 2px editorial corners across controls and highlights, with 4px reserved only for the flashcard completion card.",
+      "Zero-latency system sans-serif bilingual typography paired with tabular monospace for IPA phonetics, parts of speech, dates, and live counts."
+    ],
+    "rules": [
+      {
+        "name": "The Semantic-Only Color Rule",
+        "body": "Chromatic hues exist solely to encode the three mastery states (rose, lemon, mint) and keyboard focus (cobalt). Never introduce decorative accent colors on chrome, icons, or headers.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dual-Cue Mastery Rule",
+        "body": "Every mastery status indicator pairs its calibrated highlighter wash with its dedicated geometric SVG shape—filled dot (●) for unfamiliar, half-filled circle (◐) for fuzzy, checkmark (✓) for mastered—and deep matching ink so state never relies on color alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Live Wash Sync Rule",
+        "body": "Changing a word's mastery level immediately updates its inline sentence highlight, status badge, grade button fill, and top density bar segment in lockstep using the same triad tokens.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Metadata Rule",
+        "body": "Every numeric counter, date stamp, IPA transcription, and part-of-speech tag uses the monospace stack with font-variant-numeric: tabular-nums so counts never jitter horizontally when mastery changes.",
+        "section": "typography"
+      },
+      {
+        "name": "The 68-Character Measure Rule",
+        "body": "Reading prose—Chinese meanings, English reading sentences, sentence translations, and notice banners—never exceeds 68ch even on wide desktop viewports.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Shadow Sheet Rule",
+        "body": "Surfaces never cast drop shadows. Use 1px hairlines (#E2E6EC / #CBD2DB), Ink Navy active frames (#1B2432), and tonal plane shifts to establish separation.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Inline Focal Isolation Rule",
+        "body": "Word inspection happens in place within the ruled list by brightening the active row to #FFFFFF with Ink Navy rules and dimming siblings (opacity: 0.78 on #F3F4F0), rather than opening overlay drawers or modal dialogs.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Dashed-Prompt Rule",
+        "body": "A 1px dashed border (#CBD2DB) is reserved exclusively for active-recall concealment prompts (hidden meaning strips and optional sentence hints) that reveal study content on tap.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do pair every mastery color with its matching SVG shape (● unfamiliar, ◐ fuzzy, ✓ mastered) and calibrated deep ink token (#881337, #6B3C0A, #14532D) to preserve contrast and color-blind legibility.",
+      "Do separate rows, controls, and panels with 1px hairlines (#E2E6EC / #CBD2DB) and subtle tonal shifts (#FCFCFA, #F7F8F4, #F3F4F0, #FFFFFF) rather than shadows.",
+      "Do keep corners sharp at 2px (--radius-xs) across buttons, inputs, chips, badges, highlights, and sentence boxes so the sheet retains its printed-notebook precision.",
+      "Do use font-variant-numeric: tabular-nums with the monospace stack for every counter, IPA phonetic string, part-of-speech tag, and date stamp.",
+      "Do respect env(safe-area-inset-top) and env(safe-area-inset-bottom) on sticky/fixed mobile rails and keep primary thumb actions at 36px–46px minimum height.",
+      "Do honor prefers-reduced-motion: reduce by collapsing transitions and the highlighter sweep animation to 0.01ms."
+    ],
+    "donts": [
+      "Don't add box-shadow elevations, glowing cards, or background gradients anywhere in the interface; the sheet is strictly flat.",
+      "Don't wrap individual vocabulary rows in detached rounded floating cards with gray gaps; keep them as a continuous 1px-ruled reading list with inline focal isolation.",
+      "Don't introduce pill-shaped (9999px) buttons or badges; pills break the crisp editorial paper-sheet geometry.",
+      "Don't use mastery highlighter hues (rose, lemon, mint) for unrelated decorative accents, marketing banners, or generic UI states.",
+      "Don't replace inline SVG icons with raw Unicode glyphs or emoji characters, and don't load external heavy webfont bundles that slow mobile cellular startup."
+    ]
+  }
+}

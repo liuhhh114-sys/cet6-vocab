@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1B2432">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="个人六级阅读生词记忆本：支持全局遮盖释义、原句荧光高亮、发音朗读与闪卡自测。">
+  <title>CET-6 精读词本</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231B2432'/%3E%3Crect x='6' y='9' width='20' height='4' rx='1' fill='%23FEF08A'/%3E%3Crect x='6' y='16' width='14' height='3' rx='1' fill='%23FECDD3'/%3E%3Crect x='6' y='22' width='17' height='3' rx='1' fill='%23BBF7D0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="topbar" id="topbar">
+      <div class="topbar-main">
+        <div class="brand-group">
+          <h1 class="brand-title">CET-6 精读词本</h1>
+          <span class="batch-pill" id="activeBatchTag">全部批次</span>
+        </div>
+        <button type="button" class="mask-toggle" id="globalMaskBtn" aria-pressed="false">
+          <svg class="ico" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M2.5 10s3-5.2 7.5-5.2S17.5 10 17.5 10s-3 5.2-7.5 5.2S2.5 10 2.5 10Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+            <circle cx="10" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.75"/>
+          </svg>
+          <span id="globalMaskLabel">遮盖释义</span>
+        </button>
+      </div>
+
+      <div class="density-track" role="img" id="densityTrack" aria-label="当前掌握度分布">
+        <span class="density-seg density-seg--unfamiliar" id="barUnfamiliar"></span>
+        <span class="density-seg density-seg--fuzzy" id="barFuzzy"></span>
+        <span class="density-seg density-seg--mastered" id="barMastered"></span>
+      </div>
+
+      <div class="topbar-stats">
+        <div class="stat-group">
+          <span class="stat-item"><svg class="ico-sm legend-ico legend-ico--unfamiliar" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="currentColor"/></svg>生疏 <strong id="countUnfamiliar">0</strong></span>
+          <span class="stat-item"><svg class="ico-sm legend-ico legend-ico--fuzzy" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 2a4 4 0 0 0 0 8Z" fill="currentColor"/></svg>模糊 <strong id="countFuzzy">0</strong></span>
+          <span class="stat-item"><svg class="ico-sm legend-ico legend-ico--mastered" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.7 9.6 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>已掌握 <strong id="countMastered">0</strong></span>
+        </div>
+        <span class="stat-total" id="countTotal">0 词</span>
+      </div>
+    </header>
+
+    <section class="utility-shelf" id="utilityShelf" aria-label="搜索与筛选">
+      <div class="search-row">
+        <label class="search-box" for="searchInput">
+          <svg class="ico ico--muted" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.75"/>
+            <path d="M13.2 13.2 17 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="搜索单词、释义或批次…" autocomplete="off" spellcheck="false">
+          <button type="button" class="search-clear" id="searchClearBtn" aria-label="清空搜索" hidden>
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5.5 5.5 14.5 14.5M14.5 5.5 5.5 14.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </label>
+
+        <label class="select-wrap" aria-label="按批次筛选">
+          <select id="batchSelect" class="shelf-select">
+            <option value="all">全部批次</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="filter-row">
+        <div class="chip-strip" role="tablist" aria-label="按掌握度筛选">
+          <button type="button" class="filter-chip is-active" data-status="all" role="tab" aria-selected="true">全部 <span class="chip-num" id="chipAll">0</span></button>
+          <button type="button" class="filter-chip" data-status="unfamiliar" role="tab" aria-selected="false">
+            <svg class="ico-sm ico-st-unfamiliar" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="currentColor"/></svg>
+            生疏 <span class="chip-num" id="chipUnfamiliar">0</span>
+          </button>
+          <button type="button" class="filter-chip" data-status="fuzzy" role="tab" aria-selected="false">
+            <svg class="ico-sm ico-st-fuzzy" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 2a4 4 0 0 0 0 8Z" fill="currentColor"/></svg>
+            模糊 <span class="chip-num" id="chipFuzzy">0</span>
+          </button>
+          <button type="button" class="filter-chip" data-status="mastered" role="tab" aria-selected="false">
+            <svg class="ico-sm ico-st-mastered" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.7 9.6 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            掌握 <span class="chip-num" id="chipMastered">0</span>
+          </button>
+        </div>
+
+        <button type="button" class="sort-btn" id="sortToggleBtn" title="切换排序方式">
+          <svg class="ico-sm" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3 4.5h10M3 8h7M3 11.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span id="sortLabel">默认序</span>
+        </button>
+      </div>
+    </section>
+
+    <main class="workspace" id="workspace">
+      <!-- List View -->
+      <section class="view-panel" id="listView" aria-label="词表速刷">
+        <div class="sample-banner" id="sampleBanner" hidden>
+          <p class="sample-text"><strong>示例词库</strong> · 内置 12 个六级高频阅读词用于体验，收录你的生词批次后将自动同步更新。</p>
+          <button type="button" class="sample-dismiss" id="dismissSampleBtn" aria-label="收起示例提示">
+            <svg class="ico-sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <div class="word-list" id="wordList" role="list">
+          <div class="skeleton-row" aria-hidden="true">
+            <div class="skel-line skel-w-lg"></div>
+            <div class="skel-line skel-w-md"></div>
+          </div>
+          <div class="skeleton-row" aria-hidden="true">
+            <div class="skel-line skel-w-lg"></div>
+            <div class="skel-line skel-w-sm"></div>
+          </div>
+          <div class="skeleton-row" aria-hidden="true">
+            <div class="skel-line skel-w-lg"></div>
+            <div class="skel-line skel-w-md"></div>
+          </div>
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="empty-title" id="emptyTitle">当前筛选下没有匹配的单词</p>
+          <p class="empty-desc" id="emptyDesc">试试切换掌握度标签、清空搜索词，或选择“全部批次”。</p>
+          <button type="button" class="action-btn" id="resetFiltersBtn">重置所有筛选</button>
+        </div>
+
+        <div class="error-state" id="errorState" hidden>
+          <p class="empty-title">词库加载失败</p>
+          <p class="empty-desc" id="errorDesc">未能读取本地词库文件 data/words.json，请检查网络连接后重试。</p>
+          <button type="button" class="action-btn" id="retryLoadBtn">重新加载词库</button>
+        </div>
+
+        <footer class="sheet-footer" id="sheetFooter">
+          <div class="footer-meta">
+            <span id="updatedMeta">词库更新：—</span>
+            <span class="desktop-hint">快捷键：/ 搜索 · 闪卡支持 Space / 1-3 / R</span>
+          </div>
+          <div class="footer-tools">
+            <button type="button" class="ghost-btn" id="exportProgressBtn">导出进度</button>
+            <label class="ghost-btn" for="importProgressInput">导入进度</label>
+            <input type="file" id="importProgressInput" accept="application/json" hidden>
+            <span class="footer-spacer" aria-hidden="true"></span>
+            <button type="button" class="danger-btn" id="resetProgressBtn">重置进度</button>
+          </div>
+          <div class="confirm-strip" id="resetConfirmStrip" hidden>
+            <span>确定清空本机全部掌握标记？词库本身不会受影响。</span>
+            <div class="confirm-actions">
+              <button type="button" class="ghost-btn" id="cancelResetBtn">取消</button>
+              <button type="button" class="danger-btn is-armed" id="confirmResetBtn">确认清空</button>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Flashcard View -->
+      <section class="view-panel" id="cardView" aria-label="闪卡自测" hidden>
+        <div class="card-toolbar">
+          <div class="card-progress-meta">
+            <span class="card-counter" id="cardCounter">0 / 0</span>
+            <button type="button" class="toolbar-chip" id="onlyUnmasteredBtn" aria-pressed="false">仅刷未掌握</button>
+          </div>
+          <div class="card-toolbar-actions">
+            <button type="button" class="toolbar-chip" id="cardShuffleBtn" title="打乱卡片顺序">
+              <svg class="ico-sm" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2 4.5h2.5l6.5 7H14M11.8 9.3 14 11.5l-2.2 2.2M2 11.5h2.5l1.6-1.7M10 6.2l1-1.7H14M11.8 2.3 14 4.5l-2.2 2.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>乱序</span>
+            </button>
+            <button type="button" class="toolbar-chip" id="cardAutoSpeakBtn" aria-pressed="false" title="翻到新卡片时自动发音">自动朗读</button>
+          </div>
+        </div>
+
+        <div class="card-progress-line" aria-hidden="true">
+          <span class="card-progress-fill" id="cardProgressFill"></span>
+        </div>
+
+        <div class="flashcard-stage" id="flashcardStage">
+          <article class="flashcard" id="flashcard">
+            <div class="fc-meta-row">
+              <span class="fc-batch" id="fcBatch">—</span>
+              <span class="status-badge" id="fcStatusBadge">—</span>
+            </div>
+
+            <div class="fc-front">
+              <h2 class="fc-word" id="fcWord">—</h2>
+              <div class="fc-phonetic-row">
+                <span class="fc-ipa" id="fcIpa"></span>
+                <button type="button" class="speak-btn" id="fcSpeakBtn" aria-label="朗读当前单词">
+                  <svg class="ico" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M3.5 8h3l4-3.5v11L6.5 12h-3V8Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                    <path d="M13.2 7.2a4 4 0 0 1 0 5.6M15.4 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="fc-hint-area" id="fcHintArea">
+                <button type="button" class="hint-toggle-btn" id="fcHintBtn">先看阅读原句猜词义</button>
+                <div class="fc-sentence-preview" id="fcSentencePreview" hidden></div>
+              </div>
+            </div>
+
+            <div class="fc-reveal-area" id="fcRevealArea" hidden>
+              <p class="fc-meaning"><span class="pos-tag" id="fcPos"></span><span id="fcMeaningText"></span></p>
+              <p class="fc-collocation" id="fcCollocation" hidden></p>
+              <div class="fc-sentence-wrap" id="fcSentenceBox">
+                <div class="sentence-box">
+                  <p class="sentence-en" id="fcSentenceEn"></p>
+                  <p class="sentence-cn" id="fcSentenceCn"></p>
+                </div>
+                <div class="detail-meta-row">
+                  <span class="source-tag" id="fcSentenceSource"></span>
+                  <button type="button" class="sentence-speak-btn" id="fcSentenceSpeakBtn">
+                    <svg class="ico-sm" viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M3.5 8h3l4-3.5v11L6.5 12h-3V8Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                      <path d="M13.5 7.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                    </svg>
+                    <span>朗读原句</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="fc-bottom-controls">
+              <button type="button" class="reveal-primary-btn" id="fcRevealBtn">显示释义与语境</button>
+              <div class="fc-grade-group" id="fcGradeGroup" hidden>
+                <button type="button" class="grade-btn grade-btn--unfamiliar" data-grade="unfamiliar">
+                  <svg class="ico-sm" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="currentColor"/></svg>
+                  生疏
+                </button>
+                <button type="button" class="grade-btn grade-btn--fuzzy" data-grade="fuzzy">
+                  <svg class="ico-sm" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 2a4 4 0 0 0 0 8Z" fill="currentColor"/></svg>
+                  模糊
+                </button>
+                <button type="button" class="grade-btn grade-btn--mastered" data-grade="mastered">
+                  <svg class="ico-sm" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.7 9.6 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  已掌握
+                </button>
+              </div>
+              <div class="fc-nav-row">
+                <button type="button" class="ghost-btn" id="fcPrevBtn">上一个</button>
+                <button type="button" class="ghost-btn" id="fcSkipBtn">跳过此词</button>
+              </div>
+            </div>
+          </article>
+
+          <div class="deck-done" id="deckDone" hidden>
+            <h2 class="done-title">本轮闪卡自测已完成</h2>
+            <p class="done-summary" id="doneSummary"></p>
+            <div class="done-actions">
+              <button type="button" class="action-btn" id="drillUnmasteredBtn">继续巩固生疏/模糊词</button>
+              <button type="button" class="ghost-btn" id="restartDeckBtn">重头再刷一遍</button>
+              <button type="button" class="ghost-btn" id="backToListBtn">返回词表速刷</button>
+            </div>
+          </div>
+
+          <div class="empty-state" id="cardEmptyState" hidden>
+            <p class="empty-title">当前没有可自测的卡片</p>
+            <p class="empty-desc">所有单词都已掌握，或当前筛选条件为空。</p>
+            <button type="button" class="action-btn" id="cardResetFilterBtn">显示全部单词</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <nav class="bottom-nav" aria-label="主模式切换">
+      <button type="button" class="nav-tab is-active" id="navListBtn" data-view="list" aria-current="page">
+        <svg class="ico" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <span>词表速刷</span>
+      </button>
+      <button type="button" class="nav-tab" id="navCardBtn" data-view="card">
+        <svg class="ico" viewBox="0 0 20 20" aria-hidden="true">
+          <rect x="3" y="4.5" width="14" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M6.5 9h7M6.5 12h4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <span>闪卡自测</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
