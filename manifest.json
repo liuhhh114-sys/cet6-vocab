@@ -1,10 +1,10 @@
 {
   "name": "CET-6 精读词本",
   "short_name": "六级词本",
-  "description": "六级阅读生词移动精读记忆本，支持释义遮盖、荧光语境高亮与闪卡自测。",
+  "description": "六级阅读生词移动精读记忆本与作文终极模板背诵工具。",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#FCFCFA",
-  "theme_color": "#1B2432",
+  "background_color": "#F2F2F7",
+  "theme_color": "#F2F2F7",
   "lang": "zh-CN"
 }

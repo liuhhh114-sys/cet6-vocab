@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#1B2432">
+  <meta name="theme-color" content="#F2F2F7">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="description" content="个人六级阅读生词记忆本：支持全局遮盖释义、原句荧光高亮、发音朗读与闪卡自测。">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="个人六级阅读生词记忆本与作文终极模板背诵工具：支持释义遮盖、艾宾浩斯复习、语境挖空与互动默写。">
   <title>CET-6 精读词本</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231B2432'/%3E%3Crect x='6' y='9' width='20' height='4' rx='1' fill='%23FEF08A'/%3E%3Crect x='6' y='16' width='14' height='3' rx='1' fill='%23FECDD3'/%3E%3Crect x='6' y='22' width='17' height='3' rx='1' fill='%23BBF7D0'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007AFF'/%3E%3Crect x='7' y='9' width='18' height='3.5' rx='1.75' fill='%23FFFFFF'/%3E%3Crect x='7' y='15.5' width='13' height='3.5' rx='1.75' fill='%23FFE4E8'/%3E%3Crect x='7' y='22' width='15' height='3.5' rx='1.75' fill='%23DCFCE7'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,7 +17,7 @@
     <header class="topbar" id="topbar">
       <div class="topbar-main">
         <div class="brand-group">
-          <h1 class="brand-title">CET-6 精读词本</h1>
+          <h1 class="brand-title" id="topbarTitle">CET-6 精读词本</h1>
           <span class="batch-pill" id="activeBatchTag">全部批次</span>
         </div>
         <button type="button" class="mask-toggle" id="globalMaskBtn" aria-pressed="false">
@@ -29,19 +29,30 @@
         </button>
       </div>
 
-      <div class="density-track" role="img" id="densityTrack" aria-label="当前掌握度分布">
-        <span class="density-seg density-seg--unfamiliar" id="barUnfamiliar"></span>
-        <span class="density-seg density-seg--fuzzy" id="barFuzzy"></span>
-        <span class="density-seg density-seg--mastered" id="barMastered"></span>
+      <div class="vocab-summary-wrap" id="vocabSummaryWrap">
+        <div class="density-track" role="img" id="densityTrack" aria-label="当前掌握度分布">
+          <span class="density-seg density-seg--unfamiliar" id="barUnfamiliar"></span>
+          <span class="density-seg density-seg--fuzzy" id="barFuzzy"></span>
+          <span class="density-seg density-seg--mastered" id="barMastered"></span>
+        </div>
+
+        <div class="topbar-stats">
+          <div class="stat-group">
+            <span class="stat-item"><svg class="ico-sm legend-ico legend-ico--unfamiliar" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="currentColor"/></svg>生疏 <strong id="countUnfamiliar">0</strong></span>
+            <span class="stat-item"><svg class="ico-sm legend-ico legend-ico--fuzzy" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 2a4 4 0 0 0 0 8Z" fill="currentColor"/></svg>模糊 <strong id="countFuzzy">0</strong></span>
+            <span class="stat-item"><svg class="ico-sm legend-ico legend-ico--mastered" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.7 9.6 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>已掌握 <strong id="countMastered">0</strong></span>
+          </div>
+          <span class="stat-total" id="countTotal">0 词</span>
+        </div>
       </div>
 
-      <div class="topbar-stats">
-        <div class="stat-group">
-          <span class="stat-item"><svg class="ico-sm legend-ico legend-ico--unfamiliar" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="currentColor"/></svg>生疏 <strong id="countUnfamiliar">0</strong></span>
-          <span class="stat-item"><svg class="ico-sm legend-ico legend-ico--fuzzy" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 2a4 4 0 0 0 0 8Z" fill="currentColor"/></svg>模糊 <strong id="countFuzzy">0</strong></span>
-          <span class="stat-item"><svg class="ico-sm legend-ico legend-ico--mastered" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.7 9.6 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>已掌握 <strong id="countMastered">0</strong></span>
+      <div class="essay-summary-wrap" id="essaySummaryWrap" hidden>
+        <div class="essay-legend-row">
+          <span class="legend-chip legend-chip--skeleton">写死骨架</span>
+          <span class="legend-chip legend-chip--block">A/B/C 实景插块</span>
+          <span class="legend-chip legend-chip--slot">[主题] 填入词</span>
+          <span class="essay-progress-pill" id="essayProgressPill">背诵进度 0/8</span>
         </div>
-        <span class="stat-total" id="countTotal">0 词</span>
       </div>
     </header>
 
@@ -54,8 +65,8 @@
           </svg>
           <input type="search" id="searchInput" class="search-input" placeholder="搜索单词、释义或批次…" autocomplete="off" spellcheck="false">
           <button type="button" class="search-clear" id="searchClearBtn" aria-label="清空搜索" hidden>
-            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true">
-              <path d="M5.5 5.5 14.5 14.5M14.5 5.5 5.5 14.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+            <svg class="ico-sm" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5.5 5.5 14.5 14.5M14.5 5.5 5.5 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             </svg>
           </button>
         </label>
@@ -79,14 +90,14 @@
             模糊 <span class="chip-num" id="chipFuzzy">0</span>
           </button>
           <button type="button" class="filter-chip" data-status="mastered" role="tab" aria-selected="false">
-            <svg class="ico-sm ico-st-mastered" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.7 9.6 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="ico-sm ico-st-mastered" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.7 9.6 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             掌握 <span class="chip-num" id="chipMastered">0</span>
           </button>
         </div>
 
         <button type="button" class="sort-btn" id="sortToggleBtn" title="切换排序方式">
           <svg class="ico-sm" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M3 4.5h10M3 8h7M3 11.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M3 4.5h10M3 8h7M3 11.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
           <span id="sortLabel">默认序</span>
         </button>
@@ -99,8 +110,8 @@
         <div class="srs-strip" id="srsStrip">
           <div class="srs-info">
             <svg class="ico-sm srs-ico" viewBox="0 0 16 16" aria-hidden="true">
-              <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <span class="srs-text" id="srsSummaryText">今日待复习 <strong>0</strong> 词</span>
           </div>
@@ -108,9 +119,9 @@
         </div>
 
         <div class="sample-banner" id="sampleBanner" hidden>
-          <p class="sample-text"><strong>示例词库</strong> · 内置 12 个六级高频阅读词用于体验，收录你的生词批次后将自动同步更新。</p>
+          <p class="sample-text"><strong>示例词库</strong> · 内置示例词汇用于体验，收录你的生词批次后将自动更新。</p>
           <button type="button" class="sample-dismiss" id="dismissSampleBtn" aria-label="收起示例提示">
-            <svg class="ico-sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <svg class="ico-sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
           </button>
         </div>
 
@@ -144,7 +155,7 @@
         <footer class="sheet-footer" id="sheetFooter">
           <div class="footer-meta">
             <span id="updatedMeta">词库更新：—</span>
-            <span class="desktop-hint">快捷键：/ 搜索 · 闪卡支持 Space / 1-3 / R</span>
+            <span class="desktop-hint">快捷键：/ 搜索 · 闪卡 Space / 1-3 / R</span>
           </div>
           <div class="footer-tools">
             <button type="button" class="ghost-btn" id="exportProgressBtn">导出进度</button>
@@ -174,7 +185,7 @@
           <div class="card-toolbar-actions">
             <button type="button" class="toolbar-chip" id="cardShuffleBtn" title="打乱卡片顺序">
               <svg class="ico-sm" viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M2 4.5h2.5l6.5 7H14M11.8 9.3 14 11.5l-2.2 2.2M2 11.5h2.5l1.6-1.7M10 6.2l1-1.7H14M11.8 2.3 14 4.5l-2.2 2.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 4.5h2.5l6.5 7H14M11.8 9.3 14 11.5l-2.2 2.2M2 11.5h2.5l1.6-1.7M10 6.2l1-1.7H14M11.8 2.3 14 4.5l-2.2 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
               <span>乱序</span>
             </button>
@@ -257,7 +268,7 @@
                   <span class="grade-interval" id="intFuzzy">12小时后</span>
                 </button>
                 <button type="button" class="grade-btn grade-btn--mastered grade-btn--stacked" data-grade="mastered">
-                  <span class="grade-main"><svg class="ico-sm" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.7 9.6 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>已掌握</span>
+                  <span class="grade-main"><svg class="ico-sm" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.7 9.6 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>已掌握</span>
                   <span class="grade-interval" id="intMastered">1天后</span>
                 </button>
               </div>
@@ -285,6 +296,29 @@
           </div>
         </div>
       </section>
+
+      <!-- Essay Template View -->
+      <section class="view-panel" id="essayView" aria-label="作文模板背诵" hidden>
+        <div class="essay-controls">
+          <div class="segmented-control" id="essaySubTabs" role="tablist" aria-label="作文模板分区">
+            <button type="button" class="seg-btn is-active" data-essay-tab="skeleton" role="tab" aria-selected="true">核心骨架</button>
+            <button type="button" class="seg-btn" data-essay-tab="blocks" role="tab" aria-selected="false">A/B/C插块</button>
+            <button type="button" class="seg-btn" data-essay-tab="assembler" role="tab" aria-selected="false">考场组装</button>
+            <button type="button" class="seg-btn" data-essay-tab="samples" role="tab" aria-selected="false">真题范文</button>
+          </div>
+
+          <div class="essay-mask-bar" id="essayMaskBar">
+            <span class="essay-mask-title">背诵模式</span>
+            <div class="mask-pills" role="group" aria-label="模板遮盖模式">
+              <button type="button" class="mask-pill is-active" data-essay-mask="full">全文对照</button>
+              <button type="button" class="mask-pill" data-essay-mask="keywords">遮盖亮词</button>
+              <button type="button" class="mask-pill" data-essay-mask="recite">看中默英</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="essay-content" id="essayContent"></div>
+      </section>
     </main>
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -292,16 +326,23 @@
     <nav class="bottom-nav" aria-label="主模式切换">
       <button type="button" class="nav-tab is-active" id="navListBtn" data-view="list" aria-current="page">
         <svg class="ico" viewBox="0 0 20 20" aria-hidden="true">
-          <path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          <path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
         </svg>
         <span>词表速刷</span>
       </button>
       <button type="button" class="nav-tab" id="navCardBtn" data-view="card">
         <svg class="ico" viewBox="0 0 20 20" aria-hidden="true">
-          <rect x="3" y="4.5" width="14" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.75"/>
-          <path d="M6.5 9h7M6.5 12h4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          <rect x="3" y="4.5" width="14" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M6.5 9h7M6.5 12h4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
         </svg>
         <span>闪卡自测</span>
+      </button>
+      <button type="button" class="nav-tab" id="navEssayBtn" data-view="essay">
+        <svg class="ico" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M5 3.5h7.5L16 7v9.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 4 16.5V5A1.5 1.5 0 0 1 5.5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+          <path d="M7.2 10h5.6M7.2 13h4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <span>作文模板</span>
       </button>
     </nav>
   </div>

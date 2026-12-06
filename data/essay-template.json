@@ -1,0 +1,251 @@
+{
+  "title": "CET-6 作文终极定稿模板",
+  "subtitle": "覆盖 95% 题型 · 90% 内容写死 · 只需抠 1 个 [主题] + 5 秒 A/B/C 三选一",
+  "grammarRule": "唯一语法铁律：抠出的 [主题]（题型②/③里即[正向主题/对策]）必须是单数名词或动名词 -ing（如 digital literacy / setting realistic goals / self-discipline），这样后面写死的 is / it / equips / helps / encourages 永远语法 100% 正确！",
+  "studyPlan": "Day 1 默熟写死骨架（3 个开头 + 句3 + 结尾2句）；Day 2 默熟 A/B/C 三个实景插块（共 6 句）。",
+  "openings": [
+    {
+      "id": "open-1",
+      "badge": "题型 ① · 占比约 55%",
+      "name": "重要性 / 观点类（最常考）",
+      "topics": "数字素养、基础、目标、责任、文化、沟通等",
+      "fallbackLead": "In today's fast-changing society, there is a growing awareness of the vital role of [主题].",
+      "body": "Therefore, [主题] is far more than a mere concept; it has become an indispensable force that profoundly shapes how we learn, work, and interact in everyday life, meriting serious attention from everyone.",
+      "zh": "因此，[主题]远不止是一个概念，而已成为深刻影响我们日常学习、工作与交往的不可或缺的力量，值得每个人认真对待。",
+      "keywords": ["vital role", "indispensable", "profoundly", "meriting"],
+      "usesControversy": false,
+      "usesProblem": false
+    },
+    {
+      "id": "open-2",
+      "badge": "题型 ② · 占比约 25%",
+      "name": "利弊 / 双面对比类",
+      "topics": "AI 双刃剑、网课 vs 线下、科技利弊等",
+      "fallbackLead": "In recent years, the debate over [争议事物] has attracted widespread attention across society.",
+      "body": "While [争议事物] undeniably brings convenience, overlooking its potential pitfalls can be detrimental; therefore, [正向主题] has become an indispensable force that shapes how we learn, work, and interact wisely.",
+      "zh": "尽管[争议事物]带来便利，忽视潜在陷阱可能有害；因此[正向主题]已成为影响我们明智学习、工作与交往的不可或缺的力量。",
+      "keywords": ["undeniably", "potential pitfalls", "detrimental", "indispensable"],
+      "usesControversy": true,
+      "usesProblem": false
+    },
+    {
+      "id": "open-3",
+      "badge": "题型 ③ · 占比约 20%",
+      "name": "负面问题 / 措施类",
+      "topics": "沉迷手机、学业焦虑、环境污染、虚假信息等",
+      "fallbackLead": "Nowadays, [负面问题] has become an increasingly common concern affecting both individuals and society.",
+      "body": "To address this pressing issue, [正向对策] is far more than an empty slogan; it has become an indispensable force that effectively tackles real challenges and elevates everyday life.",
+      "zh": "为解决这一紧迫问题，[正向对策]远不止是空洞口号，而已成为有效应对现实挑战、提升日常生活的不可或缺的力量。",
+      "keywords": ["pressing issue", "empty slogan", "indispensable", "tackles", "elevates"],
+      "usesControversy": false,
+      "usesProblem": true
+    }
+  ],
+  "universal": [
+    {
+      "id": "univ-body3",
+      "badge": "第二段 · 句 3（全题型写死）",
+      "name": "社会/群体升华句",
+      "body": "Beyond individual growth, prioritizing [主题] also reinforces mutual trust, facilitates open communication, and enhances efficiency in modern workplaces and local communities, laying a solid foundation for sustained progress.",
+      "zh": "除个人成长外，优先重视[主题]还能巩固互信、促进坦诚沟通并提升现代职场与社区效率，为持续进步打下坚实基础。",
+      "keywords": ["prioritizing", "reinforces", "facilitates", "enhances", "sustained"]
+    },
+    {
+      "id": "univ-ending",
+      "badge": "第三段 · 双倒装高分收尾（全题型写死）",
+      "name": "价值总结 + 呼吁收尾",
+      "body": "In short, never should we underestimate the intrinsic value of [主题], as it gradually transforms everyday habits into enduring personal competence. Only when schools offer practical guidance and individuals integrate [主题] into daily life can we truly reap its long-term rewards.",
+      "zh": "简言之，我们绝不应低估[主题]的内在价值，因为它逐步将日常习惯转化为长久的个人能力。只有学校提供务实引导且个人将[主题]融入日常生活，我们才能收获长远回报。",
+      "keywords": ["never should we", "underestimate", "intrinsic", "enduring", "Only when", "integrate", "can we", "reap"]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "block-A",
+      "code": "A",
+      "badge": "插块 A · 覆盖约 50% 真题",
+      "name": "学习 / 能力 / 科技",
+      "topics": "数字素养、AI 工具、自主学习、基础积累、目标坚持、创新科研、阅读习惯",
+      "body": "First, [主题] equips individuals to learn independently, discern reliable information from noise, and tackle practical problems efficiently. For example, students who cultivate [主题] in daily coursework or group projects often remain highly adaptable in a dynamic job market.",
+      "zh": "首先，[主题]让人自主学习、辨别信息真伪并高效解难题。例如，在日常课业或小组项目中培养[主题]的学生，在动态职场中往往更具适应力。",
+      "keywords": ["equips", "discern", "tackle", "cultivate", "adaptable", "dynamic"]
+    },
+    {
+      "id": "block-B",
+      "code": "B",
+      "badge": "插块 B · 覆盖约 30% 真题",
+      "name": "心态 / 沟通 / 品质",
+      "topics": "友好讨论、化解分歧、责任感、诚实信任、自律戒手机、心理减压、健康习惯",
+      "body": "First, [主题] helps individuals navigate daily pressure with composure, embrace differing perspectives, and make rational choices. For example, young people who uphold [主题] in campus discussions or team tasks are far more likely to foster lasting trust among peers and colleagues.",
+      "zh": "首先，[主题]帮人从容应对日常压力、包容不同视角并理性抉择。例如，在校园讨论或团队任务中秉持[主题]的年轻人，更容易在同伴与同事间建立长久信任。",
+      "keywords": ["navigate", "composure", "embrace", "perspectives", "uphold", "foster"]
+    },
+    {
+      "id": "block-C",
+      "code": "C",
+      "badge": "插块 C · 覆盖约 20% 真题",
+      "name": "文化 / 环保 / 社会",
+      "topics": "传统文化、文化自信、低碳环保、志愿服务、理性消费、公共精神、城市建设",
+      "body": "First, [主题] encourages citizens to look beyond immediate convenience and shoulder concrete responsibility for public well-being. For example, when young people actively engage in campus initiatives or daily practices centered on [主题], shared values swiftly translate into tangible social benefits.",
+      "zh": "首先，[主题]鼓励公民超越眼前便利，为公共福祉肩负具体责任。例如，当年轻人积极参与围绕[主题]的校园倡议或日常实践时，共同价值迅速转化为切实的社会效益。",
+      "keywords": ["shoulder", "concrete responsibility", "initiatives", "translate into", "tangible"]
+    }
+  ],
+  "quickLookup": [
+    {
+      "id": "ql-1",
+      "exam": "2024.06 数字素养与技能",
+      "openingId": "open-1",
+      "openingLabel": "题型 ① 观点",
+      "theme": "digital literacy",
+      "extra": "",
+      "blockCode": "A"
+    },
+    {
+      "id": "ql-2",
+      "exam": "2024.12 设定现实目标并坚持",
+      "openingId": "open-1",
+      "openingLabel": "题型 ① 观点",
+      "theme": "setting realistic goals",
+      "extra": "",
+      "blockCode": "A"
+    },
+    {
+      "id": "ql-3",
+      "exam": "2023.12 扎实掌握基础知识",
+      "openingId": "open-1",
+      "openingLabel": "题型 ① 观点",
+      "theme": "mastering the basics",
+      "extra": "",
+      "blockCode": "A"
+    },
+    {
+      "id": "ql-4",
+      "exam": "2023.06 友好讨论化解分歧",
+      "openingId": "open-1",
+      "openingLabel": "题型 ① 观点",
+      "theme": "friendly discussion",
+      "extra": "",
+      "blockCode": "B"
+    },
+    {
+      "id": "ql-5",
+      "exam": "2026.06 青年责任感",
+      "openingId": "open-1",
+      "openingLabel": "题型 ① 观点",
+      "theme": "personal responsibility",
+      "extra": "",
+      "blockCode": "B"
+    },
+    {
+      "id": "ql-6",
+      "exam": "2026.06 传统文化与文化自信",
+      "openingId": "open-1",
+      "openingLabel": "题型 ① 观点",
+      "theme": "traditional Chinese culture",
+      "extra": "",
+      "blockCode": "C"
+    },
+    {
+      "id": "ql-7",
+      "exam": "高频利弊：AI 工具双刃剑",
+      "openingId": "open-2",
+      "openingLabel": "题型 ② 利弊",
+      "theme": "responsible use of AI",
+      "extra": "AI tools",
+      "blockCode": "A"
+    },
+    {
+      "id": "ql-8",
+      "exam": "高频对比：网课 vs 线下学习",
+      "openingId": "open-2",
+      "openingLabel": "题型 ② 利弊",
+      "theme": "balanced learning",
+      "extra": "online learning",
+      "blockCode": "A"
+    },
+    {
+      "id": "ql-9",
+      "exam": "高频负面：沉迷手机 / 焦虑压力",
+      "openingId": "open-3",
+      "openingLabel": "题型 ③ 负面",
+      "theme": "self-discipline",
+      "extra": "over-reliance on smartphones",
+      "blockCode": "B"
+    },
+    {
+      "id": "ql-10",
+      "exam": "高频负面：环境污染 / 铺张浪费",
+      "openingId": "open-3",
+      "openingLabel": "题型 ③ 负面",
+      "theme": "environmental protection",
+      "extra": "environmental pollution",
+      "blockCode": "C"
+    }
+  ],
+  "samples": [
+    {
+      "id": "sample-1",
+      "title": "示范样例 1 · 2024.06 六级卷一（数字素养与技能）",
+      "meta": "题型 ① + 插块 A · 精准 161 词",
+      "prompt": "Begin with \"There is a growing awareness of the importance of digital literacy and skills in today's world.\" (150–200 words)",
+      "breakdown": "给定首句且讲重要性 → 选题型① ｜ 从首句直接抄 digital literacy ｜ 属学习科技类 → 5 秒选插块 A，全文其余一字不改！",
+      "theme": "digital literacy",
+      "paragraphs": [
+        "There is a growing awareness of the importance of digital literacy and skills in today's world. Therefore, digital literacy is far more than a mere concept; it has become an indispensable force that profoundly shapes how we learn, work, and interact in everyday life, meriting serious attention from everyone.",
+        "First, digital literacy equips individuals to learn independently, discern reliable information from noise, and tackle practical problems efficiently. For example, students who cultivate digital literacy in daily coursework or group projects often remain highly adaptable in a dynamic job market. Beyond individual growth, prioritizing digital literacy also reinforces mutual trust, facilitates open communication, and enhances efficiency in modern workplaces and local communities, laying a solid foundation for sustained progress.",
+        "In short, never should we underestimate the intrinsic value of digital literacy, as it gradually transforms everyday habits into enduring personal competence. Only when schools offer practical guidance and individuals integrate digital literacy into daily life can we truly reap its long-term rewards."
+      ],
+      "comment": "整篇仅填入 digital literacy 1 个词组，既保留课业/职场具体场景，又自然穿插 indispensable、discern、prioritizing、intrinsic、enduring 等高分亮点词。"
+    },
+    {
+      "id": "sample-2",
+      "title": "示范样例 2 · 2023.06 六级真题（友好讨论化解分歧）",
+      "meta": "题型 ① + 插块 B · 精准 165 词",
+      "prompt": "Begin with \"When faced with differing opinions, we should try to reach agreement through friendly discussion and reasonable argument.\" (150–200 words)",
+      "breakdown": "给定首句且讲沟通态度 → 选题型① ｜ 从首句直接抄 friendly discussion ｜ 属沟通心态类 → 5 秒选插块 B，零主观发挥！",
+      "theme": "friendly discussion",
+      "paragraphs": [
+        "When faced with differing opinions, we should try to reach agreement through friendly discussion and reasonable argument. Therefore, friendly discussion is far more than a mere concept; it has become an indispensable force that profoundly shapes how we learn, work, and interact in everyday life, meriting serious attention from everyone.",
+        "First, friendly discussion helps individuals navigate daily pressure with composure, embrace differing perspectives, and make rational choices. For example, young people who uphold friendly discussion in campus discussions or team tasks are far more likely to foster lasting trust among peers and colleagues. Beyond individual growth, prioritizing friendly discussion also reinforces mutual trust, facilitates open communication, and enhances efficiency in modern workplaces and local communities, laying a solid foundation for sustained progress.",
+        "In short, never should we underestimate the intrinsic value of friendly discussion, as it gradually transforms everyday habits into enduring personal competence. Only when schools offer practical guidance and individuals integrate friendly discussion into daily life can we truly reap its long-term rewards."
+      ],
+      "comment": "换到沟通主题后，插块 B 的 navigate with composure、embrace differing perspectives、uphold 与题干无缝咬合，地道且有档次。"
+    },
+    {
+      "id": "sample-3",
+      "title": "示范样例 3 · 2026.06 六级真题（传统文化与文化自信）",
+      "meta": "题型 ① + 插块 C · 精准 171 词",
+      "prompt": "Begin with \"Faced with growing globalization, students realize that a deep understanding of traditional Chinese culture helps cultivate cultural confidence.\" (150–200 words)",
+      "breakdown": "给定首句讲文化价值 → 选题型① ｜ 直接抄 traditional Chinese culture ｜ 属文化社会类 → 5 秒选插块 C！",
+      "theme": "traditional Chinese culture",
+      "paragraphs": [
+        "Faced with growing globalization, students realize that a deep understanding of traditional Chinese culture helps cultivate cultural confidence. Therefore, traditional Chinese culture is far more than a mere concept; it has become an indispensable force that profoundly shapes how we learn, work, and interact in everyday life, meriting serious attention from everyone.",
+        "First, traditional Chinese culture encourages citizens to look beyond immediate convenience and shoulder concrete responsibility for public well-being. For example, when young people actively engage in campus initiatives or daily practices centered on traditional Chinese culture, shared values swiftly translate into tangible social benefits. Beyond individual growth, prioritizing traditional Chinese culture also reinforces mutual trust, facilitates open communication, and enhances efficiency in modern workplaces and local communities, laying a solid foundation for sustained progress.",
+        "In short, never should we underestimate the intrinsic value of traditional Chinese culture, as it gradually transforms everyday habits into enduring personal competence. Only when schools offer practical guidance and individuals integrate traditional Chinese culture into daily life can we truly reap its long-term rewards."
+      ],
+      "comment": "传统文化/环保/志愿题用插块 C 的 shoulder responsibility、campus initiatives、translate into tangible social benefits，精准高级不浮夸。"
+    },
+    {
+      "id": "sample-4",
+      "title": "示范样例 4 · 高频负面/利弊题（手机过度依赖）",
+      "meta": "题型 ③ + 插块 B · 精准 153 词",
+      "prompt": "题目未给首句：谈谈年轻人过度依赖智能手机（over-reliance on smartphones）的弊端及应对措施。(150–200 words)",
+      "breakdown": "负面问题题 → 选题型③无首句备用句 ｜ [负面问题]填 over-reliance on smartphones，[正向对策]定为 self-discipline → 选插块 B！",
+      "theme": "self-discipline",
+      "extra": "over-reliance on smartphones",
+      "paragraphs": [
+        "Nowadays, over-reliance on smartphones has become an increasingly common concern affecting both individuals and society. To address this pressing issue, self-discipline is far more than an empty slogan; it has become an indispensable force that effectively tackles real challenges and elevates everyday life.",
+        "First, self-discipline helps individuals navigate daily pressure with composure, embrace differing perspectives, and make rational choices. For example, young people who uphold self-discipline in campus discussions or team tasks are far more likely to foster lasting trust among peers and colleagues. Beyond individual growth, prioritizing self-discipline also reinforces mutual trust, facilitates open communication, and enhances efficiency in modern workplaces and local communities, laying a solid foundation for sustained progress.",
+        "In short, never should we underestimate the intrinsic value of self-discipline, as it gradually transforms everyday habits into enduring personal competence. Only when schools offer practical guidance and individuals integrate self-discipline into daily life can we truly reap its long-term rewards."
+      ],
+      "comment": "哪怕遇到最怕的“无首句负面批判题”，只需换成题型③开头并把对策词定为 self-discipline，主体与结尾照样零改动稳拿高分！"
+    }
+  ],
+  "checklist": [
+    { "id": "chk-1", "text": "不写作文标题，题干给引号首句必一字不漏照抄" },
+    { "id": "chk-2", "text": "红字 [主题] 是单数名词或动名词 -ing（保证 is / equips / helps 语法正确）" },
+    { "id": "chk-3", "text": "结尾两个倒装语序无误（never should we / Only when ... can we）" },
+    { "id": "chk-4", "text": "高频亮词拼写无误（indispensable / discern / prioritize / facilitate / intrinsic / enduring）" }
+  ]
+}
