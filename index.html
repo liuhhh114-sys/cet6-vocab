@@ -96,6 +96,17 @@
     <main class="workspace" id="workspace">
       <!-- List View -->
       <section class="view-panel" id="listView" aria-label="词表速刷">
+        <div class="srs-strip" id="srsStrip">
+          <div class="srs-info">
+            <svg class="ico-sm srs-ico" viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="srs-text" id="srsSummaryText">今日待复习 <strong>0</strong> 词</span>
+          </div>
+          <button type="button" class="srs-start-btn" id="startDueReviewBtn">开始今日复习</button>
+        </div>
+
         <div class="sample-banner" id="sampleBanner" hidden>
           <p class="sample-text"><strong>示例词库</strong> · 内置 12 个六级高频阅读词用于体验，收录你的生词批次后将自动同步更新。</p>
           <button type="button" class="sample-dismiss" id="dismissSampleBtn" aria-label="收起示例提示">
@@ -157,7 +168,8 @@
         <div class="card-toolbar">
           <div class="card-progress-meta">
             <span class="card-counter" id="cardCounter">0 / 0</span>
-            <button type="button" class="toolbar-chip" id="onlyUnmasteredBtn" aria-pressed="false">仅刷未掌握</button>
+            <button type="button" class="toolbar-chip" id="onlyDueBtn" aria-pressed="false" title="只刷按艾宾浩斯曲线今日到期的词">到期词</button>
+            <button type="button" class="toolbar-chip" id="clozeModeBtn" aria-pressed="false" title="在六级阅读原句中挖空生词，训练语境回忆">挖空测</button>
           </div>
           <div class="card-toolbar-actions">
             <button type="button" class="toolbar-chip" id="cardShuffleBtn" title="打乱卡片顺序">
@@ -166,7 +178,7 @@
               </svg>
               <span>乱序</span>
             </button>
-            <button type="button" class="toolbar-chip" id="cardAutoSpeakBtn" aria-pressed="false" title="翻到新卡片时自动发音">自动朗读</button>
+            <button type="button" class="toolbar-chip" id="cardAutoSpeakBtn" aria-pressed="false" title="翻到新卡片时自动发音">朗读</button>
           </div>
         </div>
 
@@ -177,11 +189,15 @@
         <div class="flashcard-stage" id="flashcardStage">
           <article class="flashcard" id="flashcard">
             <div class="fc-meta-row">
-              <span class="fc-batch" id="fcBatch">—</span>
+              <div class="fc-meta-left">
+                <span class="fc-batch" id="fcBatch">—</span>
+                <span class="requeue-pill" id="fcRequeuePill" hidden>本轮回炉</span>
+                <span class="stubborn-pill" id="fcStubbornPill" hidden>顽固词</span>
+              </div>
               <span class="status-badge" id="fcStatusBadge">—</span>
             </div>
 
-            <div class="fc-front">
+            <div class="fc-front" id="fcFrontStandard">
               <h2 class="fc-word" id="fcWord">—</h2>
               <div class="fc-phonetic-row">
                 <span class="fc-ipa" id="fcIpa"></span>
@@ -199,8 +215,17 @@
               </div>
             </div>
 
+            <div class="fc-cloze-front" id="fcFrontCloze" hidden>
+              <p class="fc-cloze-sentence" id="fcClozeSentence"></p>
+              <p class="fc-cloze-clue" id="fcClozeClue"></p>
+            </div>
+
             <div class="fc-reveal-area" id="fcRevealArea" hidden>
               <p class="fc-meaning"><span class="pos-tag" id="fcPos"></span><span id="fcMeaningText"></span></p>
+              <div class="memory-notes" id="fcMemoryNotes" hidden>
+                <p class="memory-line" id="fcMemoryLine" hidden></p>
+                <p class="synonym-line" id="fcSynonymLine" hidden></p>
+              </div>
               <p class="fc-collocation" id="fcCollocation" hidden></p>
               <div class="fc-sentence-wrap" id="fcSentenceBox">
                 <div class="sentence-box">
@@ -221,19 +246,19 @@
             </div>
 
             <div class="fc-bottom-controls">
-              <button type="button" class="reveal-primary-btn" id="fcRevealBtn">显示释义与语境</button>
+              <button type="button" class="reveal-primary-btn" id="fcRevealBtn">显示释义与速记</button>
               <div class="fc-grade-group" id="fcGradeGroup" hidden>
-                <button type="button" class="grade-btn grade-btn--unfamiliar" data-grade="unfamiliar">
-                  <svg class="ico-sm" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="currentColor"/></svg>
-                  生疏
+                <button type="button" class="grade-btn grade-btn--unfamiliar grade-btn--stacked" data-grade="unfamiliar">
+                  <span class="grade-main"><svg class="ico-sm" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="currentColor"/></svg>生疏</span>
+                  <span class="grade-interval" id="intUnfamiliar">本轮回炉</span>
                 </button>
-                <button type="button" class="grade-btn grade-btn--fuzzy" data-grade="fuzzy">
-                  <svg class="ico-sm" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 2a4 4 0 0 0 0 8Z" fill="currentColor"/></svg>
-                  模糊
+                <button type="button" class="grade-btn grade-btn--fuzzy grade-btn--stacked" data-grade="fuzzy">
+                  <span class="grade-main"><svg class="ico-sm" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 2a4 4 0 0 0 0 8Z" fill="currentColor"/></svg>模糊</span>
+                  <span class="grade-interval" id="intFuzzy">12小时后</span>
                 </button>
-                <button type="button" class="grade-btn grade-btn--mastered" data-grade="mastered">
-                  <svg class="ico-sm" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.7 9.6 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  已掌握
+                <button type="button" class="grade-btn grade-btn--mastered grade-btn--stacked" data-grade="mastered">
+                  <span class="grade-main"><svg class="ico-sm" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.7 9.6 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>已掌握</span>
+                  <span class="grade-interval" id="intMastered">1天后</span>
                 </button>
               </div>
               <div class="fc-nav-row">

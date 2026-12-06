@@ -4,6 +4,10 @@
   const STORAGE_KEY = 'cet6_vocab_progress_v1';
   const PREFS_KEY = 'cet6_vocab_prefs_v1';
   const VALID_STATUSES = ['unfamiliar', 'fuzzy', 'mastered'];
+  const HOUR_MS = 60 * 60 * 1000;
+  const DAY_MS = 24 * HOUR_MS;
+  const MASTERED_INTERVAL_DAYS = [1, 3, 7, 15, 30];
+  const MAX_REQUEUES_PER_WORD = 2;
 
   const STATUS_META = {
     unfamiliar: { label: '生疏', icon: '<svg class="ico-sm" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="currentColor"/></svg>' },
@@ -13,6 +17,7 @@
 
   const SORT_MODES = [
     { id: 'default', label: '默认序' },
+    { id: 'due', label: '待复习优先' },
     { id: 'priority', label: '生疏优先' },
     { id: 'alpha', label: 'A-Z' }
   ];
@@ -21,18 +26,19 @@
     words: [],
     updatedAt: '',
     progress: loadJSON(STORAGE_KEY, {}),
-    prefs: Object.assign({ globalMask: false, autoSpeak: false, sortIndex: 0, sampleBannerDismissed: false }, loadJSON(PREFS_KEY, {})),
+    prefs: Object.assign({ globalMask: false, autoSpeak: false, clozeMode: false, sortIndex: 0, sampleBannerDismissed: false }, loadJSON(PREFS_KEY, {})),
     view: 'list',
     filterStatus: 'all',
     filterBatch: 'all',
     search: '',
     expandedId: null,
     peekedIds: new Set(),
-    deckIds: [],
+    deck: [],
     deckIndex: 0,
+    requeueCounts: {},
     cardRevealed: false,
     cardHintShown: false,
-    onlyUnmasteredCards: false,
+    onlyDueCards: false,
     deckCompleted: false,
     speakingId: null
   };
@@ -61,6 +67,9 @@
     sortLabel: document.getElementById('sortLabel'),
     listView: document.getElementById('listView'),
     cardView: document.getElementById('cardView'),
+    srsStrip: document.getElementById('srsStrip'),
+    srsSummaryText: document.getElementById('srsSummaryText'),
+    startDueReviewBtn: document.getElementById('startDueReviewBtn'),
     sampleBanner: document.getElementById('sampleBanner'),
     dismissSampleBtn: document.getElementById('dismissSampleBtn'),
     wordList: document.getElementById('wordList'),
@@ -79,13 +88,20 @@
     navListBtn: document.getElementById('navListBtn'),
     navCardBtn: document.getElementById('navCardBtn'),
     cardCounter: document.getElementById('cardCounter'),
-    onlyUnmasteredBtn: document.getElementById('onlyUnmasteredBtn'),
+    onlyDueBtn: document.getElementById('onlyDueBtn'),
+    clozeModeBtn: document.getElementById('clozeModeBtn'),
     cardShuffleBtn: document.getElementById('cardShuffleBtn'),
     cardAutoSpeakBtn: document.getElementById('cardAutoSpeakBtn'),
     cardProgressFill: document.getElementById('cardProgressFill'),
     flashcard: document.getElementById('flashcard'),
     fcBatch: document.getElementById('fcBatch'),
+    fcRequeuePill: document.getElementById('fcRequeuePill'),
+    fcStubbornPill: document.getElementById('fcStubbornPill'),
     fcStatusBadge: document.getElementById('fcStatusBadge'),
+    fcFrontStandard: document.getElementById('fcFrontStandard'),
+    fcFrontCloze: document.getElementById('fcFrontCloze'),
+    fcClozeSentence: document.getElementById('fcClozeSentence'),
+    fcClozeClue: document.getElementById('fcClozeClue'),
     fcWord: document.getElementById('fcWord'),
     fcIpa: document.getElementById('fcIpa'),
     fcSpeakBtn: document.getElementById('fcSpeakBtn'),
@@ -95,6 +111,9 @@
     fcRevealArea: document.getElementById('fcRevealArea'),
     fcPos: document.getElementById('fcPos'),
     fcMeaningText: document.getElementById('fcMeaningText'),
+    fcMemoryNotes: document.getElementById('fcMemoryNotes'),
+    fcMemoryLine: document.getElementById('fcMemoryLine'),
+    fcSynonymLine: document.getElementById('fcSynonymLine'),
     fcCollocation: document.getElementById('fcCollocation'),
     fcSentenceBox: document.getElementById('fcSentenceBox'),
     fcSentenceEn: document.getElementById('fcSentenceEn'),
@@ -103,6 +122,7 @@
     fcSentenceSpeakBtn: document.getElementById('fcSentenceSpeakBtn'),
     fcRevealBtn: document.getElementById('fcRevealBtn'),
     fcGradeGroup: document.getElementById('fcGradeGroup'),
+    intMastered: document.getElementById('intMastered'),
     fcPrevBtn: document.getElementById('fcPrevBtn'),
     fcSkipBtn: document.getElementById('fcSkipBtn'),
     deckDone: document.getElementById('deckDone'),
@@ -144,19 +164,78 @@
     }
   }
 
+  function getEntry(wordId) {
+    return state.progress[wordId] || null;
+  }
+
   function getStatus(wordId) {
-    const entry = state.progress[wordId];
+    const entry = getEntry(wordId);
     if (entry && VALID_STATUSES.includes(entry.status)) return entry.status;
     return 'unfamiliar';
   }
 
+  function getLapses(wordId) {
+    const entry = getEntry(wordId);
+    return entry && typeof entry.lapses === 'number' ? entry.lapses : 0;
+  }
+
+  function isStubborn(wordId) {
+    return getLapses(wordId) >= 2 && getStatus(wordId) !== 'mastered';
+  }
+
+  function isDue(wordId) {
+    const entry = getEntry(wordId);
+    if (!entry || entry.status === 'unfamiliar') return true;
+    if (typeof entry.nextReviewAt === 'number') return entry.nextReviewAt <= Date.now();
+    return entry.status !== 'mastered';
+  }
+
+  function getNextMasteredDays(wordId) {
+    const entry = getEntry(wordId);
+    const nextStreak = ((entry && entry.streak) || 0) + 1;
+    return MASTERED_INTERVAL_DAYS[Math.min(nextStreak - 1, MASTERED_INTERVAL_DAYS.length - 1)];
+  }
+
+  function formatNextReview(wordId) {
+    const entry = getEntry(wordId);
+    if (!entry || entry.status === 'unfamiliar') return '今日待复习';
+    if (typeof entry.nextReviewAt !== 'number') return entry.status === 'mastered' ? '已掌握' : '今日待复习';
+    const diff = entry.nextReviewAt - Date.now();
+    if (diff <= 0) return '今日到期';
+    const hours = Math.ceil(diff / HOUR_MS);
+    if (hours < 24) return `${hours}小时后复习`;
+    const days = Math.ceil(diff / DAY_MS);
+    return `${days}天后复习`;
+  }
+
   function setStatus(wordId, status) {
     if (!VALID_STATUSES.includes(status)) return;
-    const prev = state.progress[wordId] || { reviews: 0 };
+    const prev = state.progress[wordId] || { reviews: 0, streak: 0, lapses: 0 };
+    const now = Date.now();
+    let streak = prev.streak || 0;
+    let lapses = prev.lapses || 0;
+    let nextReviewAt = now;
+
+    if (status === 'unfamiliar') {
+      streak = 0;
+      lapses += 1;
+      nextReviewAt = now;
+    } else if (status === 'fuzzy') {
+      streak = 0;
+      nextReviewAt = now + 12 * HOUR_MS;
+    } else if (status === 'mastered') {
+      streak += 1;
+      const days = MASTERED_INTERVAL_DAYS[Math.min(streak - 1, MASTERED_INTERVAL_DAYS.length - 1)];
+      nextReviewAt = now + days * DAY_MS;
+    }
+
     state.progress[wordId] = {
       status,
       reviews: (prev.reviews || 0) + 1,
-      updatedAt: Date.now()
+      streak,
+      lapses,
+      nextReviewAt,
+      updatedAt: now
     };
     saveProgress();
   }
@@ -170,19 +249,35 @@
       .replace(/'/g, '&#39;');
   }
 
-  function highlightWordInSentence(sentence, word, status) {
-    const safeSentence = escapeHTML(sentence);
+  function buildWordPattern(word) {
     const cleanWord = String(word || '').trim();
-    if (!cleanWord) return safeSentence;
-
+    if (!cleanWord) return null;
     const escaped = cleanWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const stem = cleanWord.length > 4 && cleanWord.endsWith('e')
       ? cleanWord.slice(0, -1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
       : escaped;
-    const pattern = new RegExp(`\\b(${escaped}|${stem}(?:s|es|ed|ing|er|ly)?)\\b`, 'gi');
+    return new RegExp(`\\b(${escaped}|${stem}(?:s|es|ed|ing|er|ly)?)\\b`, 'gi');
+  }
+
+  function highlightWordInSentence(sentence, word, status) {
+    const safeSentence = escapeHTML(sentence);
+    const pattern = buildWordPattern(word);
+    if (!pattern) return safeSentence;
 
     return safeSentence.replace(pattern, (match) => {
       return `<mark class="hl hl--${status}">${match}</mark>`;
+    });
+  }
+
+  function clozeWordInSentence(sentence, word) {
+    const safeSentence = escapeHTML(sentence);
+    const pattern = buildWordPattern(word);
+    if (!pattern) return safeSentence;
+
+    return safeSentence.replace(pattern, (match) => {
+      if (match.length <= 2) return `<span class="cloze-blank">____</span>`;
+      const middle = '_'.repeat(Math.min(match.length - 2, 7));
+      return `<span class="cloze-blank">${match[0]} ${middle} ${match[match.length - 1]}</span>`;
     });
   }
 
@@ -250,9 +345,19 @@
     const copy = filtered.slice();
     if (sortMode === 'alpha') {
       copy.sort((a, b) => a.word.localeCompare(b.word));
+    } else if (sortMode === 'due') {
+      copy.sort((a, b) => {
+        const da = isDue(a.id) ? 0 : 1;
+        const db = isDue(b.id) ? 0 : 1;
+        if (da !== db) return da - db;
+        return getLapses(b.id) - getLapses(a.id);
+      });
     } else if (sortMode === 'priority') {
       const rank = { unfamiliar: 0, fuzzy: 1, mastered: 2 };
-      copy.sort((a, b) => rank[getStatus(a.id)] - rank[getStatus(b.id)]);
+      copy.sort((a, b) => {
+        const diff = rank[getStatus(a.id)] - rank[getStatus(b.id)];
+        return diff !== 0 ? diff : getLapses(b.id) - getLapses(a.id);
+      });
     }
     return copy;
   }
@@ -279,12 +384,16 @@
     let unfam = 0;
     let fuzzy = 0;
     let mastered = 0;
+    let dueCount = 0;
+    let stubbornCount = 0;
 
     scoped.forEach((w) => {
       const st = getStatus(w.id);
       if (st === 'mastered') mastered += 1;
       else if (st === 'fuzzy') fuzzy += 1;
       else unfam += 1;
+      if (isDue(w.id)) dueCount += 1;
+      if (isStubborn(w.id)) stubbornCount += 1;
     });
 
     const total = scoped.length;
@@ -304,6 +413,16 @@
     el.densityTrack.setAttribute('aria-label', `掌握度分布：生疏 ${unfam} 词，模糊 ${fuzzy} 词，已掌握 ${mastered} 词`);
 
     el.activeBatchTag.textContent = state.filterBatch === 'all' ? '全部批次' : state.filterBatch;
+
+    el.srsStrip.classList.toggle('is-clear', dueCount === 0);
+    if (dueCount > 0) {
+      const stubbornNote = stubbornCount > 0 ? `（含 ${stubbornCount} 顽固词）` : '';
+      el.srsSummaryText.innerHTML = `今日待复习 <strong>${dueCount}</strong> 词${stubbornNote}`;
+      el.startDueReviewBtn.textContent = '开始今日复习';
+    } else {
+      el.srsSummaryText.innerHTML = '今日到期词汇已全部清空';
+      el.startDueReviewBtn.textContent = '自由闪卡';
+    }
 
     const hasOnlySamples = state.words.length > 0 && state.words.every((w) => w.isSample);
     el.sampleBanner.hidden = !hasOnlySamples || Boolean(state.prefs.sampleBannerDismissed);
@@ -343,6 +462,10 @@
       const isExpanded = state.expandedId === item.id;
       const isRevealed = isExpanded || !state.prefs.globalMask || state.peekedIds.has(item.id);
       const highlightedSentence = highlightWordInSentence(item.sentence, item.word, status);
+      const stubborn = isStubborn(item.id);
+      const lapses = getLapses(item.id);
+      const nextReview = formatNextReview(item.id);
+      const hasNotes = Boolean(item.memory || item.synonyms);
 
       return `
         <article class="word-row${isExpanded ? ' is-expanded' : ''}" data-id="${escapeHTML(item.id)}" role="listitem">
@@ -351,6 +474,7 @@
               <span class="word-heading-line">
                 <span class="word-text">${escapeHTML(item.word)}</span>
                 <span class="word-ipa">${escapeHTML(item.phonetic || '')}</span>
+                ${stubborn ? `<span class="stubborn-pill">顽固 ×${lapses}</span>` : ''}
               </span>
             </button>
             <div class="word-row-actions">
@@ -373,6 +497,12 @@
 
           ${isExpanded ? `
             <div class="row-detail">
+              ${hasNotes ? `
+                <div class="memory-notes">
+                  ${item.memory ? `<p class="memory-line"><span class="note-k">速记</span>${escapeHTML(item.memory)}</p>` : ''}
+                  ${item.synonyms ? `<p class="synonym-line"><span class="note-k">同义替换</span>${escapeHTML(item.synonyms)}</p>` : ''}
+                </div>
+              ` : ''}
               ${item.collocation ? `<p class="collocation-line">常见搭配：${escapeHTML(item.collocation)}</p>` : ''}
               ${item.sentence ? `
                 <div class="sentence-box">
@@ -381,7 +511,7 @@
                 </div>
               ` : ''}
               <div class="detail-meta-row">
-                <span class="source-tag">${escapeHTML(item.batch || '未分类')}${item.addedAt ? ` · <span class="date-mono">${escapeHTML(item.addedAt)}</span>` : ''}</span>
+                <span class="source-tag">${escapeHTML(item.batch || '未分类')} · ${escapeHTML(nextReview)}</span>
                 ${item.sentence ? `
                   <button type="button" class="sentence-speak-btn" data-action="speak-sentence">
                     <svg class="ico-sm" viewBox="0 0 20 20" aria-hidden="true">
@@ -404,21 +534,27 @@
     }).join('');
   }
 
-  /* Flashcard Deck Logic */
+  /* Flashcard Deck Logic (SRS + In-Session Re-Queue + Cloze) */
   function buildDeck(shuffle) {
     let pool = getFilteredWords();
-    if (state.onlyUnmasteredCards) {
-      pool = pool.filter((w) => getStatus(w.id) !== 'mastered');
+    if (state.onlyDueCards) {
+      pool = pool.filter((w) => isDue(w.id));
+      pool.sort((a, b) => {
+        const rank = { unfamiliar: 0, fuzzy: 1, mastered: 2 };
+        const diff = rank[getStatus(a.id)] - rank[getStatus(b.id)];
+        return diff !== 0 ? diff : getLapses(b.id) - getLapses(a.id);
+      });
     }
-    const ids = pool.map((w) => w.id);
+    const entries = pool.map((w) => ({ id: w.id, requeued: false }));
     if (shuffle) {
-      for (let i = ids.length - 1; i > 0; i -= 1) {
+      for (let i = entries.length - 1; i > 0; i -= 1) {
         const j = Math.floor(Math.random() * (i + 1));
-        [ids[i], ids[j]] = [ids[j], ids[i]];
+        [entries[i], entries[j]] = [entries[j], entries[i]];
       }
     }
-    state.deckIds = ids;
+    state.deck = entries;
     state.deckIndex = 0;
+    state.requeueCounts = {};
     state.cardRevealed = false;
     state.cardHintShown = false;
     state.deckCompleted = false;
@@ -429,9 +565,15 @@
     return state.words.find((w) => w.id === id) || null;
   }
 
+  function getCurrentCard() {
+    return state.deck[state.deckIndex] || null;
+  }
+
   function renderFlashcard() {
-    const total = state.deckIds.length;
-    el.onlyUnmasteredBtn.setAttribute('aria-pressed', String(state.onlyUnmasteredCards));
+    const total = state.deck.length;
+    const isCloze = Boolean(state.prefs.clozeMode);
+    el.onlyDueBtn.setAttribute('aria-pressed', String(state.onlyDueCards));
+    el.clozeModeBtn.setAttribute('aria-pressed', String(isCloze));
     el.cardAutoSpeakBtn.setAttribute('aria-pressed', String(Boolean(state.prefs.autoSpeak)));
 
     if (total === 0) {
@@ -451,16 +593,17 @@
       el.flashcard.hidden = true;
       el.deckDone.hidden = false;
 
+      const uniqueIds = Array.from(new Set(state.deck.map((c) => c.id)));
       let u = 0;
       let f = 0;
       let m = 0;
-      state.deckIds.forEach((id) => {
+      uniqueIds.forEach((id) => {
         const st = getStatus(id);
         if (st === 'mastered') m += 1;
         else if (st === 'fuzzy') f += 1;
         else u += 1;
       });
-      el.doneSummary.textContent = `本轮共 ${total} 词：生疏 ${u} · 模糊 ${f} · 已掌握 ${m}`;
+      el.doneSummary.textContent = `本轮共复习 ${uniqueIds.length} 词：生疏 ${u} · 模糊 ${f} · 已掌握 ${m}`;
       el.drillUnmasteredBtn.hidden = (u + f) === 0;
       return;
     }
@@ -468,37 +611,57 @@
     el.flashcard.hidden = false;
     el.deckDone.hidden = true;
 
-    const item = getWordById(state.deckIds[state.deckIndex]);
+    const card = getCurrentCard();
+    const item = card ? getWordById(card.id) : null;
     if (!item) return;
 
     const status = getStatus(item.id);
     const meta = STATUS_META[status];
+    const hasSentence = Boolean(item.sentence);
+    const showClozeFront = isCloze && hasSentence && !state.cardRevealed;
 
     el.cardCounter.textContent = `${state.deckIndex + 1} / ${total}`;
     el.cardProgressFill.style.width = `${((state.deckIndex + 1) / total) * 100}%`;
 
     el.fcBatch.textContent = item.batch || '未分类';
+    el.fcRequeuePill.hidden = !card.requeued;
+    el.fcStubbornPill.hidden = !isStubborn(item.id);
     el.fcStatusBadge.className = `status-badge status-badge--${status}`;
     el.fcStatusBadge.innerHTML = `${meta.icon}${meta.label}`;
 
-    el.fcWord.textContent = item.word;
-    el.fcIpa.textContent = item.phonetic || '';
+    el.fcFrontStandard.hidden = showClozeFront;
+    el.fcFrontCloze.hidden = !showClozeFront;
 
-    const hasSentence = Boolean(item.sentence);
-    el.fcHintArea.hidden = !hasSentence || state.cardRevealed;
-    el.fcHintBtn.hidden = state.cardHintShown;
-    el.fcSentencePreview.hidden = !state.cardHintShown;
-    if (hasSentence && state.cardHintShown) {
-      el.fcSentencePreview.innerHTML = highlightWordInSentence(item.sentence, item.word, status);
+    if (showClozeFront) {
+      el.fcClozeSentence.innerHTML = clozeWordInSentence(item.sentence, item.word);
+      el.fcClozeClue.innerHTML = `<span class="pos-tag">${escapeHTML(item.pos || '')}</span>${escapeHTML(item.meaning || '')}`;
+    } else {
+      el.fcWord.textContent = item.word;
+      el.fcIpa.textContent = item.phonetic || '';
+      el.fcHintArea.hidden = !hasSentence || state.cardRevealed;
+      el.fcHintBtn.hidden = state.cardHintShown;
+      el.fcSentencePreview.hidden = !state.cardHintShown;
+      if (hasSentence && state.cardHintShown) {
+        el.fcSentencePreview.innerHTML = highlightWordInSentence(item.sentence, item.word, status);
+      }
     }
 
     el.fcRevealArea.hidden = !state.cardRevealed;
     el.fcRevealBtn.hidden = state.cardRevealed;
+    el.fcRevealBtn.textContent = showClozeFront ? '核对答案与发音' : '显示释义与速记';
     el.fcGradeGroup.hidden = !state.cardRevealed;
 
     if (state.cardRevealed) {
       el.fcPos.textContent = item.pos || '';
       el.fcMeaningText.textContent = item.meaning || '';
+
+      const hasNotes = Boolean(item.memory || item.synonyms);
+      el.fcMemoryNotes.hidden = !hasNotes;
+      el.fcMemoryLine.hidden = !item.memory;
+      if (item.memory) el.fcMemoryLine.innerHTML = `<span class="note-k">速记</span>${escapeHTML(item.memory)}`;
+      el.fcSynonymLine.hidden = !item.synonyms;
+      if (item.synonyms) el.fcSynonymLine.innerHTML = `<span class="note-k">同义替换</span>${escapeHTML(item.synonyms)}`;
+
       el.fcCollocation.textContent = item.collocation ? `常见搭配：${item.collocation}` : '';
       el.fcCollocation.hidden = !item.collocation;
 
@@ -506,11 +669,13 @@
         el.fcSentenceEn.innerHTML = highlightWordInSentence(item.sentence, item.word, status);
         el.fcSentenceCn.textContent = item.sentenceCn || '';
         el.fcSentenceCn.hidden = !item.sentenceCn;
-        el.fcSentenceSource.innerHTML = `${escapeHTML(item.batch || '未分类')}${item.addedAt ? ` · <span class="date-mono">${escapeHTML(item.addedAt)}</span>` : ''}`;
+        el.fcSentenceSource.textContent = `${item.batch || '未分类'} · ${formatNextReview(item.id)}`;
         el.fcSentenceBox.hidden = false;
       } else {
         el.fcSentenceBox.hidden = true;
       }
+
+      el.intMastered.textContent = `${getNextMasteredDays(item.id)}天后`;
 
       el.fcGradeGroup.querySelectorAll('.grade-btn').forEach((btn) => {
         btn.classList.toggle('is-selected', btn.dataset.grade === status);
@@ -521,12 +686,23 @@
   }
 
   function advanceFlashcard(grade) {
-    const item = getWordById(state.deckIds[state.deckIndex]);
+    const card = getCurrentCard();
+    const item = card ? getWordById(card.id) : null;
     if (item && grade) {
       setStatus(item.id, grade);
       updateSummary();
+
+      if (grade === 'unfamiliar') {
+        const count = state.requeueCounts[item.id] || 0;
+        if (count < MAX_REQUEUES_PER_WORD) {
+          state.requeueCounts[item.id] = count + 1;
+          const insertAt = Math.min(state.deckIndex + 3, state.deck.length);
+          state.deck.splice(insertAt, 0, { id: item.id, requeued: true });
+          showToast('已加入本轮回炉，3 张后重测');
+        }
+      }
     }
-    if (state.deckIndex + 1 >= state.deckIds.length) {
+    if (state.deckIndex + 1 >= state.deck.length) {
       state.deckCompleted = true;
     } else {
       state.deckIndex += 1;
@@ -534,13 +710,15 @@
       state.cardHintShown = false;
     }
     renderFlashcard();
-    if (!state.deckCompleted && state.prefs.autoSpeak) {
-      const nextItem = getWordById(state.deckIds[state.deckIndex]);
+    if (!state.deckCompleted && state.prefs.autoSpeak && !state.prefs.clozeMode) {
+      const nextCard = getCurrentCard();
+      const nextItem = nextCard ? getWordById(nextCard.id) : null;
       if (nextItem) speakText(nextItem.word, el.fcSpeakBtn);
     }
   }
 
-  function switchView(nextView) {
+  function switchView(nextView, opts) {
+    const options = opts || {};
     state.view = nextView;
     const isList = nextView === 'list';
 
@@ -557,9 +735,12 @@
     if (isList) {
       renderWordList();
     } else {
+      if (typeof options.onlyDue === 'boolean') {
+        state.onlyDueCards = options.onlyDue;
+      }
       buildDeck(false);
-      if (state.prefs.autoSpeak && state.deckIds.length > 0) {
-        const current = getWordById(state.deckIds[0]);
+      if (state.prefs.autoSpeak && !state.prefs.clozeMode && state.deck.length > 0) {
+        const current = getWordById(state.deck[0].id);
         if (current) speakText(current.word, el.fcSpeakBtn);
       }
     }
@@ -775,14 +956,28 @@
     showToast('已清空本机学习进度');
   });
 
+  el.startDueReviewBtn.addEventListener('click', () => {
+    const hasDue = getBatchScopedWords().some((w) => isDue(w.id));
+    switchView('card', { onlyDue: hasDue });
+  });
+
   /* Bottom Navigation */
   el.navListBtn.addEventListener('click', () => switchView('list'));
   el.navCardBtn.addEventListener('click', () => switchView('card'));
 
   /* Flashcard Controls */
-  el.onlyUnmasteredBtn.addEventListener('click', () => {
-    state.onlyUnmasteredCards = !state.onlyUnmasteredCards;
+  el.onlyDueBtn.addEventListener('click', () => {
+    state.onlyDueCards = !state.onlyDueCards;
     buildDeck(false);
+  });
+
+  el.clozeModeBtn.addEventListener('click', () => {
+    state.prefs.clozeMode = !state.prefs.clozeMode;
+    savePrefs();
+    state.cardRevealed = false;
+    state.cardHintShown = false;
+    renderFlashcard();
+    showToast(state.prefs.clozeMode ? '已切到语境挖空自测' : '已切回标准词头自测');
   });
 
   el.cardShuffleBtn.addEventListener('click', () => {
@@ -798,12 +993,14 @@
   });
 
   el.fcSpeakBtn.addEventListener('click', () => {
-    const item = getWordById(state.deckIds[state.deckIndex]);
+    const card = getCurrentCard();
+    const item = card ? getWordById(card.id) : null;
     if (item) speakText(item.word, el.fcSpeakBtn);
   });
 
   el.fcSentenceSpeakBtn.addEventListener('click', () => {
-    const item = getWordById(state.deckIds[state.deckIndex]);
+    const card = getCurrentCard();
+    const item = card ? getWordById(card.id) : null;
     if (item && item.sentence) speakText(item.sentence, el.fcSentenceSpeakBtn);
   });
 
@@ -815,6 +1012,11 @@
   el.fcRevealBtn.addEventListener('click', () => {
     state.cardRevealed = true;
     renderFlashcard();
+    if (state.prefs.clozeMode && state.prefs.autoSpeak) {
+      const card = getCurrentCard();
+      const item = card ? getWordById(card.id) : null;
+      if (item) speakText(item.word, el.fcSpeakBtn);
+    }
   });
 
   el.fcGradeGroup.addEventListener('click', (e) => {
@@ -837,7 +1039,7 @@
   });
 
   el.drillUnmasteredBtn.addEventListener('click', () => {
-    state.onlyUnmasteredCards = true;
+    state.onlyDueCards = true;
     buildDeck(true);
   });
 
@@ -850,7 +1052,7 @@
   });
 
   el.cardResetFilterBtn.addEventListener('click', () => {
-    state.onlyUnmasteredCards = false;
+    state.onlyDueCards = false;
     state.filterStatus = 'all';
     state.filterBatch = 'all';
     state.search = '';
@@ -876,7 +1078,7 @@
       return;
     }
 
-    if (typing || state.view !== 'card' || state.deckCompleted || state.deckIds.length === 0) return;
+    if (typing || state.view !== 'card' || state.deckCompleted || state.deck.length === 0) return;
 
     if (e.code === 'Space') {
       e.preventDefault();
@@ -891,7 +1093,8 @@
     } else if (e.key === '3' && state.cardRevealed) {
       advanceFlashcard('mastered');
     } else if (e.key.toLowerCase() === 'r') {
-      const item = getWordById(state.deckIds[state.deckIndex]);
+      const card = getCurrentCard();
+      const item = card ? getWordById(card.id) : null;
       if (item) speakText(item.word, el.fcSpeakBtn);
     } else if (e.key === 'ArrowLeft' && state.deckIndex > 0) {
       state.deckIndex -= 1;

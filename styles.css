@@ -456,6 +456,65 @@ a {
   display: none;
 }
 
+/* SRS Daily Review Strip */
+.srs-strip {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--rule-hairline);
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.srs-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.srs-ico {
+  color: var(--bg-header);
+  flex-shrink: 0;
+}
+
+.srs-text strong {
+  font-family: var(--font-mono);
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.srs-start-btn {
+  min-height: 32px;
+  padding: 4px 10px;
+  background: var(--bg-header);
+  color: var(--ink-on-dark);
+  border: 1px solid var(--bg-header);
+  border-radius: var(--radius-xs);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.srs-start-btn:hover {
+  background: var(--bg-header-elev);
+}
+
+.srs-strip.is-clear .srs-ico {
+  color: var(--hl-mastered-ink);
+}
+
+.srs-strip.is-clear .srs-start-btn {
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  border-color: var(--rule-strong);
+}
+
 .sample-banner {
   background: var(--bg-sentence);
   border-bottom: 1px solid var(--rule-hairline);
@@ -676,6 +735,56 @@ a {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.memory-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  background: var(--bg-paper);
+  border: 1px solid var(--rule-hairline);
+  border-radius: var(--radius-xs);
+}
+
+.memory-line,
+.synonym-line {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  max-width: 68ch;
+}
+
+.note-k {
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-right: 4px;
+}
+
+.stubborn-pill,
+.requeue-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  border-radius: var(--radius-xs);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.stubborn-pill {
+  background: var(--hl-unfamiliar-bg);
+  color: var(--hl-unfamiliar-ink);
+  border: 1px solid var(--hl-unfamiliar-border);
+}
+
+.requeue-pill {
+  background: var(--hl-fuzzy-bg);
+  color: var(--hl-fuzzy-ink);
+  border: 1px solid var(--hl-fuzzy-border);
 }
 
 .collocation-line {
@@ -1004,7 +1113,7 @@ a {
 .card-toolbar-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
 }
 
 .card-counter {
@@ -1013,20 +1122,22 @@ a {
   font-weight: 700;
   color: var(--ink-primary);
   font-variant-numeric: tabular-nums;
+  margin-right: 2px;
 }
 
 .toolbar-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  min-height: 32px;
-  padding: 4px 9px;
+  gap: 3px;
+  min-height: 30px;
+  padding: 3px 7px;
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--ink-secondary);
   background: var(--bg-surface);
   border: 1px solid var(--rule-strong);
   border-radius: var(--radius-xs);
+  white-space: nowrap;
 }
 
 .toolbar-chip[aria-pressed="true"] {
@@ -1074,10 +1185,78 @@ a {
   gap: 8px;
 }
 
+.fc-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
 .fc-batch {
   font-family: var(--font-sans);
   font-size: 0.75rem;
   color: var(--ink-muted);
+}
+
+.fc-cloze-front {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 0 4px;
+}
+
+.fc-cloze-sentence {
+  margin: 0;
+  background: var(--bg-sentence);
+  border: 1px solid var(--rule-hairline);
+  border-radius: var(--radius-xs);
+  padding: 14px 12px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink-primary);
+}
+
+.cloze-blank {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0 6px;
+  margin: 0 2px;
+  border-bottom: 1px dashed var(--bg-header);
+  background: var(--hl-fuzzy-bg);
+  color: var(--hl-fuzzy-ink);
+  border-radius: var(--radius-xs);
+}
+
+.fc-cloze-clue {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.grade-btn--stacked {
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 4px;
+  min-height: 50px;
+}
+
+.grade-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1.2;
+}
+
+.grade-interval {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  opacity: 0.85;
+  line-height: 1.1;
 }
 
 .fc-front {
@@ -1337,6 +1516,7 @@ a {
     padding: 16px 24px;
   }
 
+  .srs-strip,
   .sample-banner,
   .sheet-footer,
   .card-toolbar,
