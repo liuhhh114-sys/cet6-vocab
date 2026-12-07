@@ -27,7 +27,7 @@
         </span>
         <div>
           <div class="sidebar-title">CET-6 精读词本</div>
-          <div class="sidebar-sub" id="sidebarSubMeta">182 词 · 7 批次</div>
+          <div class="sidebar-sub" id="sidebarSubMeta">182 词 · 4 级考频</div>
         </div>
       </div>
 
@@ -71,8 +71,8 @@
       </div>
 
       <div class="sidebar-batches">
-        <div class="sidebar-section-title">词库批次</div>
-        <div class="sidebar-batch-list" id="sidebarBatchList" role="listbox" aria-label="按批次快速切换"></div>
+        <div class="sidebar-section-title">按考频择优背诵</div>
+        <div class="sidebar-batch-list" id="sidebarBatchList" role="listbox" aria-label="按考频快速切换"></div>
       </div>
 
       <div class="sidebar-kb-hint">
@@ -85,7 +85,7 @@
       <div class="topbar-main">
         <div class="brand-group">
           <h1 class="brand-title" id="topbarTitle">CET-6 精读词本</h1>
-          <span class="batch-pill" id="activeBatchTag">全部批次</span>
+          <span class="batch-pill" id="activeBatchTag">全部考频</span>
         </div>
         <button type="button" class="mask-toggle" id="globalMaskBtn" aria-pressed="false">
           <svg class="ico" viewBox="0 0 20 20" aria-hidden="true">
@@ -138,9 +138,9 @@
           </button>
         </label>
 
-        <label class="select-wrap" aria-label="按批次筛选">
+        <label class="select-wrap" aria-label="按考频筛选">
           <select id="batchSelect" class="shelf-select">
-            <option value="all">全部批次</option>
+            <option value="all">全部考频</option>
           </select>
         </label>
       </div>
@@ -166,7 +166,7 @@
           <svg class="ico-sm" viewBox="0 0 16 16" aria-hidden="true">
             <path d="M3 4.5h10M3 8h7M3 11.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
-          <span id="sortLabel">默认序</span>
+          <span id="sortLabel">考频优先</span>
         </button>
       </div>
     </section>

@@ -27,7 +27,7 @@
   };
 
   const SORT_MODES = [
-    { id: 'default', label: '默认序' },
+    { id: 'default', label: '考频优先' },
     { id: 'due', label: '待复习优先' },
     { id: 'priority', label: '生疏优先' },
     { id: 'alpha', label: 'A-Z' }
@@ -453,13 +453,13 @@
       if (w.batch) counts.set(w.batch, (counts.get(w.batch) || 0) + 1);
     });
     const seen = Array.from(counts.keys());
-    el.batchSelect.innerHTML = '<option value="all">全部批次</option>' +
+    el.batchSelect.innerHTML = '<option value="all">全部考频</option>' +
       seen.map((b) => `<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join('');
     if (seen.includes(state.filterBatch)) el.batchSelect.value = state.filterBatch;
     else { state.filterBatch = 'all'; el.batchSelect.value = 'all'; }
 
     if (el.sidebarSubMeta) {
-      el.sidebarSubMeta.textContent = `${state.words.length} 词 · ${seen.length} 批次`;
+      el.sidebarSubMeta.textContent = `${state.words.length} 词 · ${seen.length} 级考频`;
     }
     renderSidebarBatches(seen, counts);
   }
@@ -473,7 +473,7 @@
     }, new Map());
 
     const rows = [
-      { key: 'all', label: '全部批次', num: state.words.length },
+      { key: 'all', label: '全部考频', num: state.words.length },
       ...batchList.map((b) => ({ key: b, label: b, num: countMap.get(b) || 0 }))
     ];
 
@@ -532,7 +532,7 @@
     if (el.sideBarMastered) el.sideBarMastered.style.width = total ? `${(mastered / total) * 100}%` : '0%';
     if (el.sideStartDueBtn) el.sideStartDueBtn.textContent = dueCount > 0 ? `开始今日复习 (${dueCount})` : '自由闪卡练习';
 
-    el.activeBatchTag.textContent = state.filterBatch === 'all' ? '全部批次' : state.filterBatch;
+    el.activeBatchTag.textContent = state.filterBatch === 'all' ? '全部考频' : state.filterBatch;
     renderSidebarBatches();
 
     el.srsStrip.classList.toggle('is-clear', dueCount === 0);
@@ -567,8 +567,12 @@
     const nextReview = formatNextReview(item.id);
     const hasNotes = Boolean(item.memory || item.synonyms);
 
+    const tierNum = item.freqTier || 2;
+    const freqLine = item.freqTag ? `<div class="freq-meta-row"><span class="tier-pill tier-pill--${tierNum}">T${tierNum} · ${escapeHTML(item.freqTag)}</span>${item.source ? `<span class="source-tag">原笔记 ${escapeHTML(item.source)}</span>` : ''}</div>` : '';
+
     return `
       <div class="row-detail">
+        ${freqLine}
         ${hasNotes ? `
           <div class="memory-notes">
             ${item.memory ? `<p class="memory-line"><span class="note-k">速记</span>${escapeHTML(item.memory)}</p>` : ''}
@@ -639,6 +643,7 @@
               <span class="word-heading-line">
                 <span class="word-text">${escapeHTML(item.word)}</span>
                 <span class="word-ipa">${escapeHTML(item.phonetic || '')}</span>
+                ${item.freqTier ? `<span class="tier-pill tier-pill--${item.freqTier}">T${item.freqTier}</span>` : ''}
                 ${stubborn ? `<span class="stubborn-pill">顽固 ×${lapses}</span>` : ''}
               </span>
             </button>
@@ -702,6 +707,8 @@
       </div>
 
       <p class="insp-meaning"><span class="pos-tag">${escapeHTML(item.pos || '')}</span>${escapeHTML(item.meaning)}</p>
+
+      ${item.freqTag ? `<div class="freq-meta-row"><span class="tier-pill tier-pill--${item.freqTier || 2}">T${item.freqTier || 2} · ${escapeHTML(item.freqTag)}</span>${item.source ? `<span class="source-tag">原笔记 ${escapeHTML(item.source)}</span>` : ''}</div>` : ''}
 
       ${hasNotes ? `
         <div class="memory-notes">
@@ -946,7 +953,7 @@
     el.cardCounter.textContent = `${state.deckIndex + 1} / ${total}`;
     el.cardProgressFill.style.width = `${((state.deckIndex + 1) / total) * 100}%`;
 
-    el.fcBatch.textContent = item.batch || '未分类';
+    el.fcBatch.textContent = item.freqTag ? `${item.batch} · ${item.freqTag}` : (item.batch || '未分类');
     el.fcRequeuePill.hidden = !card.requeued;
     el.fcStubbornPill.hidden = !isStubborn(item.id);
     el.fcStatusBadge.className = `status-badge status-badge--${status}`;
