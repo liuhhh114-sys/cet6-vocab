@@ -37,7 +37,7 @@
     words: [],
     updatedAt: '',
     progress: loadJSON(STORAGE_KEY, {}),
-    prefs: Object.assign({ globalMask: false, autoSpeak: false, clozeMode: false, sortIndex: 0, sampleBannerDismissed: false }, loadJSON(PREFS_KEY, {})),
+    prefs: Object.assign({ globalMask: false, autoSpeak: false, clozeMode: false, sortIndex: 0, sampleBannerDismissed: false, theme: null }, loadJSON(PREFS_KEY, {})),
     view: 'list',
     filterStatus: 'all',
     filterBatch: 'all',
@@ -75,6 +75,8 @@
     topbar: document.getElementById('topbar'),
     topbarTitle: document.getElementById('topbarTitle'),
     activeBatchTag: document.getElementById('activeBatchTag'),
+    themeToggleBtn: document.getElementById('themeToggleBtn'),
+    metaThemeColor: document.getElementById('metaThemeColor'),
     globalMaskBtn: document.getElementById('globalMaskBtn'),
     globalMaskLabel: document.getElementById('globalMaskLabel'),
     vocabSummaryWrap: document.getElementById('vocabSummaryWrap'),
@@ -194,6 +196,57 @@
 
   let toastTimer = null;
   let toastHideTimer = null;
+  let themeTransitionTimer = null;
+
+  /* Apple-style Night / Day Theme Engine */
+  const darkMediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function resolveEffectiveTheme() {
+    if (state.prefs.theme === 'dark' || state.prefs.theme === 'light') return state.prefs.theme;
+    return darkMediaQuery && darkMediaQuery.matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme, animate = false) {
+    const isDark = theme === 'dark';
+    const root = document.documentElement;
+    if (animate) {
+      root.classList.add('theme-transitioning');
+      clearTimeout(themeTransitionTimer);
+      themeTransitionTimer = setTimeout(() => root.classList.remove('theme-transitioning'), 280);
+    }
+    root.dataset.theme = isDark ? 'dark' : 'light';
+    if (el.metaThemeColor) {
+      el.metaThemeColor.setAttribute('content', isDark ? '#0D0E12' : '#F2F2F7');
+    }
+    if (el.themeToggleBtn) {
+      el.themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+      el.themeToggleBtn.setAttribute('aria-label', isDark ? '切换为日间模式' : '切换为夜间模式');
+      el.themeToggleBtn.title = isDark ? '切换为日间模式 (D)' : '切换为夜间模式 (D)';
+    }
+  }
+
+  function toggleTheme() {
+    const next = resolveEffectiveTheme() === 'dark' ? 'light' : 'dark';
+    state.prefs.theme = next;
+    savePrefs();
+    applyTheme(next, true);
+    haptic(6);
+    showToast(next === 'dark' ? '已开启夜间护眼模式' : '已切换为日间模式');
+  }
+
+  if (el.themeToggleBtn) {
+    el.themeToggleBtn.addEventListener('click', toggleTheme);
+  }
+
+  if (darkMediaQuery) {
+    const handleSystemTheme = (ev) => {
+      if (state.prefs.theme !== 'dark' && state.prefs.theme !== 'light') {
+        applyTheme(ev.matches ? 'dark' : 'light', true);
+      }
+    };
+    if (darkMediaQuery.addEventListener) darkMediaQuery.addEventListener('change', handleSystemTheme);
+    else if (darkMediaQuery.addListener) darkMediaQuery.addListener(handleSystemTheme);
+  }
 
   /* Subtle tactile feedback (graceful no-op where unsupported) */
   function haptic(pattern) {
@@ -2070,6 +2123,12 @@
 
     if (typing) return;
 
+    if (e.key.toLowerCase() === 'd' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      toggleTheme();
+      return;
+    }
+
     /* List Split-View Keyboard Navigation */
     if (state.view === 'list' && isSplitView()) {
       if (e.key === 'ArrowDown') { e.preventDefault(); stepInspector(1); return; }
@@ -2114,6 +2173,7 @@
     }
   });
 
+  applyTheme(resolveEffectiveTheme(), false);
   ensureSpeakWave(el.fcSpeakBtn);
   initFlashcardSwipe();
   updateBottomNavPill();
