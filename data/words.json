@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-10",
   "freqSource": "CETVocabulary (2026-11) & cet6-words (2026-11)",
   "words": [
     {
@@ -37,6 +37,24 @@
       "freqTier": 1,
       "freqCount": 209,
       "freqTag": "真题 209次 · 高频必背"
+    },
+    {
+      "id": "cet6-intellectual",
+      "word": "intellectual",
+      "phonetic": "/ˌɪntəˈlektʃuəl/",
+      "pos": "adj./n.",
+      "meaning": "智力的，脑力的，理智的；知识分子",
+      "memory": "intel-(在中间) + lect(选择/理解) + -ual → 擅长深度思考与辨析的 → 智力的、知识分子",
+      "synonyms": "mental · academic · scholarly",
+      "collocation": "intellectual curiosity · intellectual challenge",
+      "sentence": "Reading challenging nonfiction stimulates intellectual curiosity and sharpens analytical writing.",
+      "sentenceCn": "阅读有深度的非虚构书籍能激发求知欲并磨炼分析写作能力。",
+      "source": "P14 · 职业成就与AI模拟",
+      "batch": "T1 · 必背超高频",
+      "freqTier": 1,
+      "freqCount": 173,
+      "freqTag": "真题 173次 · 高频必背",
+      "addedAt": "2026-12-10"
     },
     {
       "id": "cet6-intellectual-property",
@@ -726,6 +744,24 @@
       "addedAt": "2026-12-07"
     },
     {
+      "id": "cet6-occupation",
+      "word": "occupation",
+      "phonetic": "/ˌɒkjuˈpeɪʃn/",
+      "pos": "n.",
+      "meaning": "职业，工作；占领，消遣",
+      "memory": "occupy(占据时间与精力) + -ation → 占据你日常大部分时间的谋生之事 → 职业",
+      "synonyms": "profession · career · vocation",
+      "collocation": "choose an occupation · white-collar occupation",
+      "sentence": "Automation is reshaping almost every traditional occupation from accounting to medical imaging.",
+      "sentenceCn": "自动化正在重塑几乎所有传统职业，从会计到医学影像无一例外。",
+      "source": "P14 · 职业成就与AI模拟",
+      "batch": "T1 · 必背超高频",
+      "freqTier": 1,
+      "freqCount": 53,
+      "freqTag": "真题 53次 · 高频必背",
+      "addedAt": "2026-12-10"
+    },
+    {
       "id": "cet6-compensate",
       "word": "compensate",
       "phonetic": "/ˈkɒmpenseɪt/",
@@ -796,6 +832,24 @@
       "freqCount": 51,
       "freqTag": "真题 51次 · 高频必背",
       "addedAt": "2026-12-07"
+    },
+    {
+      "id": "cet6-arouse",
+      "word": "arouse",
+      "phonetic": "/əˈraʊz/",
+      "pos": "v.",
+      "meaning": "激发，引起，唤起（兴趣、怀疑、情绪等）",
+      "memory": "a-(加强) + rouse(唤醒) → 把沉睡的情绪或兴趣唤醒 → 激发、引起",
+      "synonyms": "spark · trigger · provoke",
+      "collocation": "arouse interest · arouse suspicion · arouse curiosity",
+      "sentence": "Unexplained fees on the monthly bill quickly aroused suspicion among loyal subscribers.",
+      "sentenceCn": "月度账单上不明来历的收费迅速引起了忠实订阅者的怀疑。",
+      "source": "P14 · 职业成就与AI模拟",
+      "batch": "T1 · 必背超高频",
+      "freqTier": 1,
+      "freqCount": 50,
+      "freqTag": "真题 50次 · 高频必背",
+      "addedAt": "2026-12-10"
     },
     {
       "id": "cet6-contemporary",
@@ -2241,6 +2295,24 @@
       "addedAt": "2026-12-07"
     },
     {
+      "id": "cet6-esteem",
+      "word": "esteem",
+      "phonetic": "/ɪˈstiːm/",
+      "pos": "n./v.",
+      "meaning": "敬重，尊重，高度评价（高频搭配 self-esteem 自尊）",
+      "memory": "与 estimate(评估) 同源 → 给出极高评价 → 敬重、尊重",
+      "synonyms": "respect · admiration · regard",
+      "collocation": "hold in high esteem · self-esteem",
+      "sentence": "Teachers who listen patiently to every question earn lasting esteem from their students.",
+      "sentenceCn": "耐心倾听每个问题的老师会赢得学生长久的敬重。",
+      "source": "P14 · 职业成就与AI模拟",
+      "batch": "T2 · 六级核心高频",
+      "freqTier": 2,
+      "freqCount": 32,
+      "freqTag": "六级核心★ · 真题 32次",
+      "addedAt": "2026-12-10"
+    },
+    {
       "id": "cet6-endeavor",
       "word": "endeavor",
       "phonetic": "/ɪnˈdevə(r)/",
@@ -2421,6 +2493,24 @@
       "freqTag": "六级核心★ · 真题 26次"
     },
     {
+      "id": "cet6-deem",
+      "word": "deem",
+      "phonetic": "/diːm/",
+      "pos": "v.",
+      "meaning": "认为，视作，相信（正式书面语，高频被动 be deemed）",
+      "memory": "六级阅读同义替换王者：deem = consider / regard as，常见 be deemed necessary/essential",
+      "synonyms": "consider · regard · judge",
+      "collocation": "be deemed necessary · deem it unwise",
+      "sentence": "The committee deemed the old safety rules inadequate for modern electric transit.",
+      "sentenceCn": "委员会认为旧的安全规定不足以应对现代电动交通。",
+      "source": "P14 · 职业成就与AI模拟",
+      "batch": "T2 · 六级核心高频",
+      "freqTier": 2,
+      "freqCount": 25,
+      "freqTag": "六级核心★ · 真题 25次",
+      "addedAt": "2026-12-10"
+    },
+    {
       "id": "cet6-offend",
       "word": "offend",
       "phonetic": "/əˈfend/",
@@ -2528,6 +2618,24 @@
       "freqTier": 2,
       "freqCount": 20,
       "freqTag": "六级核心★ · 真题 20次"
+    },
+    {
+      "id": "cet6-rigid",
+      "word": "rigid",
+      "phonetic": "/ˈrɪdʒɪd/",
+      "pos": "adj.",
+      "meaning": "刻板的，僵化的，死板的，严格的（反义 flexible）",
+      "memory": "rig(直、硬) + -id → 笔直僵硬弯不动 → 刻板的、僵化的",
+      "synonyms": "inflexible · strict · stiff",
+      "collocation": "rigid rules · rigid schedule · rigid hierarchy",
+      "sentence": "Overly rigid schedules leave little room for creative experimentation at work.",
+      "sentenceCn": "过于死板的日程安排在工作中几乎没有留出创意试错的空间。",
+      "source": "P14 · 职业成就与AI模拟",
+      "batch": "T2 · 六级核心高频",
+      "freqTier": 2,
+      "freqCount": 20,
+      "freqTag": "六级核心★ · 真题 20次",
+      "addedAt": "2026-12-10"
     },
     {
       "id": "cet6-dignity",
@@ -2708,6 +2816,24 @@
       "freqCount": 12,
       "freqTag": "六级核心★ · 真题 12次",
       "addedAt": "2026-12-07"
+    },
+    {
+      "id": "cet6-aspire",
+      "word": "aspire",
+      "phonetic": "/əˈspaɪə(r)/",
+      "pos": "v.",
+      "meaning": "渴望，追求，有志于（高频搭配 aspire to / aspire to do）",
+      "memory": "a-(朝向) + spire(呼吸/向往，同 inspire) → 满怀向往地奔赴高目标 → 渴望、有志于",
+      "synonyms": "aim · strive · yearn",
+      "collocation": "aspire to leadership · aspire to become",
+      "sentence": "Many young graduates aspire to build careers that combine financial stability with social impact.",
+      "sentenceCn": "许多年轻毕业生渴望打造一份兼顾经济稳定与社会影响力的事业。",
+      "source": "P14 · 职业成就与AI模拟",
+      "batch": "T2 · 六级核心高频",
+      "freqTier": 2,
+      "freqCount": 11,
+      "freqTag": "六级核心★ · 真题 11次",
+      "addedAt": "2026-12-10"
     },
     {
       "id": "cet6-clause",
@@ -3125,6 +3251,24 @@
       "freqTag": "六级核心★ · 真题 5次"
     },
     {
+      "id": "cet6-crave",
+      "word": "crave",
+      "phonetic": "/kreɪv/",
+      "pos": "v.",
+      "meaning": "渴望，热望，迫切需要（名词 craving）",
+      "memory": "谐音联想“渴 crave 望” → 像口渴一样迫切想要 → 渴望、热望",
+      "synonyms": "long for · yearn for · desire",
+      "collocation": "crave attention · crave approval · crave stability",
+      "sentence": "After months of remote isolation, team members naturally crave genuine face-to-face connection.",
+      "sentenceCn": "经历了数月的远程独处后，团队成员自然会渴望真诚的面对面交流。",
+      "source": "P14 · 职业成就与AI模拟",
+      "batch": "T2 · 六级核心高频",
+      "freqTier": 2,
+      "freqCount": 5,
+      "freqTag": "六级核心★ · 真题 5次",
+      "addedAt": "2026-12-10"
+    },
+    {
       "id": "cet6-craving",
       "word": "craving",
       "phonetic": "/ˈkreɪvɪŋ/",
@@ -3521,6 +3665,24 @@
       "addedAt": "2026-12-07"
     },
     {
+      "id": "cet6-incapable",
+      "word": "incapable",
+      "phonetic": "/ɪnˈkeɪpəbl/",
+      "pos": "adj.",
+      "meaning": "不能的，无能力的，不会的（固定搭配 be incapable of）",
+      "memory": "in-(不) + capable(有能力的) → 无力做到的 → 不能的",
+      "synonyms": "unable · powerless · unfit",
+      "collocation": "be incapable of doing · seem incapable of",
+      "sentence": "Even advanced chatbots remain incapable of genuine moral judgment in complex crises.",
+      "sentenceCn": "即便是先进的聊天机器人，在复杂危机中依然无法做出真正的道德判断。",
+      "source": "P14 · 职业成就与AI模拟",
+      "batch": "T2 · 六级核心高频",
+      "freqTier": 2,
+      "freqCount": 0,
+      "freqTag": "六级高频话题词",
+      "addedAt": "2026-12-10"
+    },
+    {
       "id": "cet6-mechanism",
       "word": "mechanism",
       "phonetic": "/ˈmekənɪzəm/",
@@ -3645,6 +3807,24 @@
       "freqTier": 2,
       "freqCount": 0,
       "freqTag": "六级高频话题词"
+    },
+    {
+      "id": "cet6-simulation",
+      "word": "simulation",
+      "phonetic": "/ˌsɪmjuˈleɪʃn/",
+      "pos": "n.",
+      "meaning": "模拟，仿真，假装（动词 simulate 模拟）",
+      "memory": "simil(相似，同 similar) + -ation → 造出高度相似的场景演练 → 模拟、仿真",
+      "synonyms": "modeling · imitation · rehearsal",
+      "collocation": "computer simulation · flight simulation · realistic simulation",
+      "sentence": "Engineers run thousands of computer simulations before testing a new bridge design in real life.",
+      "sentenceCn": "工程师在现实中测试新桥梁设计前，会运行数千次计算机模拟。",
+      "source": "P14 · 职业成就与AI模拟",
+      "batch": "T2 · 六级核心高频",
+      "freqTier": 2,
+      "freqCount": 0,
+      "freqTag": "六级高频话题词",
+      "addedAt": "2026-12-10"
     },
     {
       "id": "cet6-unconscious",
@@ -3900,6 +4080,24 @@
       "freqTier": 3,
       "freqCount": 293,
       "freqTag": "熟词僻义 · 真题 293次"
+    },
+    {
+      "id": "cet6-material",
+      "word": "material",
+      "phonetic": "/məˈtɪəriəl/",
+      "pos": "n./adj.",
+      "meaning": "物质财富，材料，资料；物质的，实质性的（熟词僻义：物质财富/享乐）",
+      "memory": "熟词僻义：六级阅读常考 material wealth/comfort(物质财富/享受)，区别于精神层面 spiritual",
+      "synonyms": "wealth · physical · tangible",
+      "collocation": "material wealth · material comfort · reading materials",
+      "sentence": "Surveys repeatedly show that material wealth alone cannot guarantee lasting personal happiness.",
+      "sentenceCn": "调查反复表明，单靠物质财富并不能保证持久的个人幸福。",
+      "source": "P14 · 职业成就与AI模拟",
+      "batch": "T3 · 熟词僻义/短语",
+      "freqTier": 3,
+      "freqCount": 290,
+      "freqTag": "熟词僻义 · 真题 290次",
+      "addedAt": "2026-12-10"
     },
     {
       "id": "cet6-picture",
@@ -5206,6 +5404,24 @@
       "freqTag": "高中/四级基础词 · 频次 147"
     },
     {
+      "id": "cet6-judge",
+      "word": "judge",
+      "phonetic": "/dʒʌdʒ/",
+      "pos": "v./n.",
+      "meaning": "评判，判断，评价；法官，裁判（笔记形式 judged）",
+      "memory": "词根 jud(判断，同 judgment) → 依据标准下结论 → 评判、判断",
+      "synonyms": "evaluate · assess · appraise",
+      "collocation": "judge fairly · judge by appearance",
+      "sentence": "Applicants should be judged by their actual problem-solving skills rather than school prestige.",
+      "sentenceCn": "求职者应当依据其实际解决问题的能力而非学校名气来评判。",
+      "source": "P14 · 职业成就与AI模拟",
+      "batch": "T4 · 低频/基础可略",
+      "freqTier": 4,
+      "freqCount": 136,
+      "freqTag": "高中/四级基础词 · 频次 136",
+      "addedAt": "2026-12-10"
+    },
+    {
       "id": "cet6-vehicle",
       "word": "vehicle",
       "phonetic": "/ˈviːəkl/",
@@ -5384,6 +5600,24 @@
       "freqTier": 4,
       "freqCount": 84,
       "freqTag": "低频语境词 · 真题 84次"
+    },
+    {
+      "id": "cet6-seldom",
+      "word": "seldom",
+      "phonetic": "/ˈseldəm/",
+      "pos": "adv.",
+      "meaning": "很少，不常，难得（否定副词，置句首触发部分倒装！）",
+      "memory": "六级阅读/写作高频否定副词：seldom = rarely，放句首倒装如 Seldom do we see...",
+      "synonyms": "rarely · scarcely · hardly ever",
+      "collocation": "seldom occur · seldom if ever",
+      "sentence": "Lasting breakthroughs seldom happen overnight without years of quiet daily practice.",
+      "sentenceCn": "如果没有数年的默默日常积累，持久的突破很少会一夜之间发生。",
+      "source": "P14 · 职业成就与AI模拟",
+      "batch": "T4 · 低频/基础可略",
+      "freqTier": 4,
+      "freqCount": 81,
+      "freqTag": "高中/四级基础词 · 频次 81",
+      "addedAt": "2026-12-10"
     },
     {
       "id": "cet6-repeated",
@@ -5852,6 +6086,24 @@
       "freqTier": 4,
       "freqCount": 2,
       "freqTag": "高中/四级基础词 · 频次 2"
+    },
+    {
+      "id": "cet6-ruthless",
+      "word": "ruthless",
+      "phonetic": "/ˈruːθləs/",
+      "pos": "adj.",
+      "meaning": "无情的，冷酷的，残忍的，彻底的",
+      "memory": "ruth(怜悯) + -less(无) → 毫无怜悯之心 → 无情的、冷酷的",
+      "synonyms": "merciless · harsh · relentless",
+      "collocation": "ruthless competition · ruthless efficiency",
+      "sentence": "Startups often face ruthless price competition as soon as larger rivals enter the market.",
+      "sentenceCn": "一旦更大的竞争对手进入市场，初创公司往往会面临无情的价格竞争。",
+      "source": "P14 · 职业成就与AI模拟",
+      "batch": "T4 · 低频/基础可略",
+      "freqTier": 4,
+      "freqCount": 1,
+      "freqTag": "低频语境词 · 真题 1次",
+      "addedAt": "2026-12-10"
     },
     {
       "id": "cet6-absent",

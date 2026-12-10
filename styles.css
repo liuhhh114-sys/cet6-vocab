@@ -2242,6 +2242,10 @@ button:active:not(:disabled) {
   gap: 6px;
 }
 
+.pill-picker--2x2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
 .pick-btn {
   min-height: 36px;
   padding: 6px 8px;

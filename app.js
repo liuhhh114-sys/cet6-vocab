@@ -64,7 +64,7 @@
     lastPeekedEssayId: null,
     assembler: {
       openingId: 'open-1',
-      blockCode: 'A',
+      blockCode: 'U',
       theme: 'digital literacy',
       extra: 'AI tools',
       customLead: ''
@@ -1267,7 +1267,7 @@
     const allIds = [
       ...state.essayData.openings.map((o) => o.id),
       ...state.essayData.universal.map((u) => u.id),
-      ...state.essayData.blocks.map((b) => b.id)
+      ...state.essayData.blocks.filter((b) => b.code !== 'U').map((b) => b.id)
     ];
     const passes = state.essayChecks.passes || {};
     const done = allIds.filter((id) => (passes[id] || 0) >= 3).length;
@@ -1346,9 +1346,12 @@
     const leadPlain = customLead || fill(open.fallbackLead);
     const leadHTML = customLead ? escapeHTML(customLead) : fillHTML(open.fallbackLead);
 
+    const body4 = d.universal.find((u) => u.id === 'univ-body4') || d.universal[0];
+    const ending = d.universal.find((u) => u.id === 'univ-ending') || d.universal[d.universal.length - 1];
+
     const p1Plain = `${leadPlain} ${fill(open.body)}`;
-    const p2Plain = `${fill(block.body)} ${fill(d.universal[0].body)}`;
-    const p3Plain = fill(d.universal[1].body);
+    const p2Plain = `${fill(block.body)} ${fill(body4.body)}`;
+    const p3Plain = fill(ending.body);
     const fullPlain = `${p1Plain}\n\n${p2Plain}\n\n${p3Plain}`;
     const wordCount = fullPlain.trim().split(/\s+/).filter(Boolean).length;
 
@@ -1356,8 +1359,8 @@
       fullPlain,
       wordCount,
       p1HTML: `<span class="text-skeleton">${leadHTML} ${fillHTML(open.body)}</span>`,
-      p2HTML: `<span class="text-block">${fillHTML(block.body)}</span> <span class="text-skeleton">${fillHTML(d.universal[0].body)}</span>`,
-      p3HTML: `<span class="text-skeleton">${fillHTML(d.universal[1].body)}</span>`,
+      p2HTML: `<span class="text-block">${fillHTML(block.body)}</span> <span class="text-skeleton">${fillHTML(body4.body)}</span>`,
+      p3HTML: `<span class="text-skeleton">${fillHTML(ending.body)}</span>`,
       open,
       block
     };
@@ -1394,16 +1397,19 @@
     }
 
     if (state.essayTab === 'skeleton') {
+      const mainOpening = d.openings[0];
+      const backupOpenings = d.openings.slice(1);
       el.essayContent.innerHTML = `
         <div class="rule-callout"><strong>唯一语法铁律：</strong>${escapeHTML(d.grammarRule.replace(/^唯一语法铁律：/, ''))}</div>
         <div class="essay-grid-2">
-          ${d.openings.map((o) => renderTemplateCard(o, 'skeleton')).join('')}
-          ${d.universal.map((u) => renderTemplateCard(u, 'skeleton')).join('')}
+          ${renderTemplateCard(mainOpening, 'skeleton')}
+          ${d.universal.map((u) => renderTemplateCard(u, u.id === 'univ-body23' ? 'block' : 'skeleton')).join('')}
+          ${backupOpenings.map((o) => renderTemplateCard(o, 'skeleton')).join('')}
         </div>
       `;
     } else if (state.essayTab === 'blocks') {
       el.essayContent.innerHTML = `
-        <div class="rule-callout"><strong>第二段核心策略：</strong>背死这 3 组实景插块（共 6 句），考场 5 秒按题材选 1 块直接默写，自带具体动词与真实校园/职场场景。</div>
+        <div class="rule-callout"><strong>第二段策略：</strong>最新定稿直接背熟第一张「通用万能段」即可通杀；如需按具体题材加强针对性，也可选用下方 A / B / C 实景替换块。</div>
         <div class="essay-grid-2">
           ${d.blocks.map((b) => renderTemplateCard(b, 'block')).join('')}
         </div>
@@ -1428,8 +1434,9 @@
                 </div>
 
                 <div>
-                  <span class="field-label">第二步 · 5 秒选第二段插块</span>
-                  <div class="pill-picker">
+                  <span class="field-label">第二步 · 选择第二段主体（默认推荐最新通用定稿）</span>
+                  <div class="pill-picker pill-picker--2x2">
+                    <button type="button" class="pick-btn${state.assembler.blockCode === 'U' ? ' is-active' : ''}" data-asm-block="U">通用定稿（推荐）</button>
                     <button type="button" class="pick-btn${state.assembler.blockCode === 'A' ? ' is-active' : ''}" data-asm-block="A">插块 A · 科技学习</button>
                     <button type="button" class="pick-btn${state.assembler.blockCode === 'B' ? ' is-active' : ''}" data-asm-block="B">插块 B · 心态沟通</button>
                     <button type="button" class="pick-btn${state.assembler.blockCode === 'C' ? ' is-active' : ''}" data-asm-block="C">插块 C · 文化社会</button>
@@ -1462,7 +1469,7 @@
                   <button type="button" class="lookup-row" data-lookup-id="${q.id}">
                     <div class="lookup-top">
                       <span>${escapeHTML(q.exam)}</span>
-                      <span class="essay-badge essay-badge--block">插块 ${q.blockCode}</span>
+                      <span class="essay-badge essay-badge--block">${q.blockCode === 'U' ? '通用定稿' : `插块 ${q.blockCode}`}</span>
                     </div>
                     <div class="lookup-meta">
                       <span>${escapeHTML(q.openingLabel)}</span>
